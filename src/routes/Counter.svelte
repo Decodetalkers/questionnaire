@@ -1,99 +1,53 @@
 <script lang="ts">
-	import { Spring } from 'svelte/motion';
+	import { HubertState } from './state.svelte';
+	const points = [0, 1, 2, 3, 4, 5];
 
-	const count = new Spring(0);
-	const offset = $derived(modulo(count.current, 1));
-
-	function modulo(n: number, m: number) {
-		// handle negative numbers
-		return ((n % m) + m) % m;
+	// TODO: add download
+	function download() {
+		const a = document.createElement('a');
+		a.href = 'data:text/plain;charset=utf-8,1234';
+		a.download = 'abcd.txt';
+		document.body.appendChild(a);
+		a.click();
+		document.body.removeChild(a);
 	}
+
+	function addvotes(score: number) {
+		HubertState.vote += score;
+	}
+
 </script>
 
 <div class="counter">
-	<button onclick={() => (count.target -= 1)} aria-label="Decrease the counter by one">
-		<svg aria-hidden="true" viewBox="0 0 1 1">
-			<path d="M0,0.5 L1,0.5" />
-		</svg>
-	</button>
-
-	<div class="counter-viewport">
-		<div class="counter-digits" style="transform: translate(0, {100 * offset}%)">
-			<strong class="hidden" aria-hidden="true">{Math.floor(count.current + 1)}</strong>
-			<strong>{Math.floor(count.current)}</strong>
-		</div>
-	</div>
-
-	<button onclick={() => (count.target += 1)} aria-label="Increase the counter by one">
-		<svg aria-hidden="true" viewBox="0 0 1 1">
-			<path d="M0,0.5 L1,0.5 M0.5,0 L0.5,1" />
-		</svg>
-	</button>
+	{#each points as point}
+		<button onclick={() => addvotes(point)} aria-label="download"> {point} </button>
+	{/each}
 </div>
 
 <style>
 	.counter {
 		display: flex;
+		flex-direction: column;
 		border-top: 1px solid rgba(0, 0, 0, 0.1);
 		border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 		margin: 1rem 0;
+		gap: 10px;
 	}
 
 	.counter button {
-		width: 2em;
+		width: 10em;
 		padding: 0;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		border: 0;
+		border: 0.2;
 		background-color: transparent;
 		touch-action: manipulation;
 		font-size: 2rem;
+		cursor: pointer;
 	}
 
 	.counter button:hover {
 		background-color: var(--color-bg-1);
-	}
-
-	svg {
-		width: 25%;
-		height: 25%;
-	}
-
-	path {
-		vector-effect: non-scaling-stroke;
-		stroke-width: 2px;
-		stroke: #444;
-	}
-
-	.counter-viewport {
-		width: 8em;
-		height: 4em;
-		overflow: hidden;
-		text-align: center;
-		position: relative;
-	}
-
-	.counter-viewport strong {
-		position: absolute;
-		display: flex;
-		width: 100%;
-		height: 100%;
-		font-weight: 400;
-		color: var(--color-theme-1);
-		font-size: 4rem;
-		align-items: center;
-		justify-content: center;
-	}
-
-	.counter-digits {
-		position: absolute;
-		width: 100%;
-		height: 100%;
-	}
-
-	.hidden {
-		top: -100%;
-		user-select: none;
 	}
 </style>

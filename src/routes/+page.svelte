@@ -1,5 +1,19 @@
 <script lang="ts">
 	import Counter from './Counter.svelte';
+	import { random_result, get_wav } from './state.svelte';
+	import { onMount } from 'svelte';
+	function gain_result(): string {
+		let source = 'model_2d/surprise/w1.0/sample_1.wav';
+		const result = random_result();
+		if (result) {
+			source = get_wav(result, 'w1.0');
+		}
+		return source;
+	}
+	let source = $state('');
+	onMount(() => {
+		source = gain_result();
+	});
 </script>
 
 <svelte:head>
@@ -9,16 +23,11 @@
 
 <section>
 	<h1>
-		<span class="welcome">
-			<enhanced:img class="welcome-image" src="#lib/images/svelte-welcome.png" alt="Welcome" />
-		</span>
-
-		to your new<br />SvelteKit app
+		{source}
 	</h1>
-
-	<h2>
-		try editing <strong>src/routes/+page.svelte</strong>
-	</h2>
+	{#if source}
+		<audio controls> <source src={source} type="audio/wav" /> </audio>
+	{/if}
 
 	<Counter />
 </section>
@@ -27,28 +36,12 @@
 	section {
 		display: flex;
 		flex-direction: column;
-		justify-content: center;
+		justify-content: start;
 		align-items: center;
 		flex: 0.6;
 	}
 
 	h1 {
 		width: 100%;
-	}
-
-	.welcome {
-		display: block;
-		position: relative;
-		width: 100%;
-		height: 0;
-		padding: 0 0 calc(100% * 495 / 2048) 0;
-	}
-
-	.welcome-image {
-		position: absolute;
-		width: 100%;
-		height: 100%;
-		top: 0;
-		display: block;
 	}
 </style>
