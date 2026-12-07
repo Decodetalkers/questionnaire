@@ -103,7 +103,3 @@ export function random_result(): Result | undefined {
     }
   }
 }
-// First we should let users to hear if our result has already keep the features of the people
-// Next, let them vote which is better.
-// The problem is how should the database be?
-// We need a database

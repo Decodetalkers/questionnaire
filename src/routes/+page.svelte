@@ -1,21 +1,42 @@
 <script lang="ts">
-	import { random_result, get_wav, type Result, Documents, type Model } from './state.svelte';
+	import {
+		random_result,
+		get_wav,
+		type Result,
+		Documents,
+		type Model,
+		finish_one
+	} from './state.svelte';
 	import { onMount } from 'svelte';
-	function gain_result2(): Result | undefined {
-		return random_result();
-	}
 	let selected: Model | null = $state(null);
 	let result: Result | undefined = $state(undefined);
+	let score_a: number = $state(0);
+	let score_b: number = $state(0);
 	onMount(() => {
-		result = gain_result2();
+		result = random_result();
 	});
 	function select_model(model: Model) {
 		selected = model;
 	}
+	function next() {
+		if (selected == undefined) {
+			alert('You have to choose one that you think is best');
+			return;
+		}
+		if (score_a * score_b == 0) {
+			alert('You need to give a score which is not zero');
+			return;
+		}
+		finish_one(result!.emotion, result!.index);
+		score_b = 0;
+		score_a = 0;
+
+		result = random_result();
+	}
 </script>
 
 <svelte:head>
-	<title>Home</title>
+	<title>Questionnaire</title>
 	<meta name="description" content="Svelte demo app" />
 </svelte:head>
 
@@ -128,20 +149,28 @@
 				</div>
 			</div>
 		</div>
-		<p>Which one do you think is better?</p>
-		<div class="chooser">
-			<button
-				class:selected={selected === result.a_model}
-				onclick={() => select_model(result!.a_model)}
-			>
-				A
-			</button>
-			<button
-				class:selected={selected === result.b_model}
-				onclick={() => select_model(result!.b_model)}
-			>
-				B
-			</button>
+
+		<div class="container">
+			<p>Which one do you think is better?</p>
+			<div class="chooser">
+				<button
+					class:selected={selected === result.a_model}
+					onclick={() => select_model(result!.a_model)}
+				>
+					A
+				</button>
+				<button
+					class:selected={selected === result.b_model}
+					onclick={() => select_model(result!.b_model)}
+				>
+					B
+				</button>
+			</div>
+			<p>The score of A = {score_a}</p>
+			<input type="range" min="0" max="100" class="slider" bind:value={score_a} />
+			<p>The score of B = {score_b}</p>
+			<input type="range" min="0" max="100" class="slider" bind:value={score_b} />
+			<button class="next" onclick={next}> Next </button>
 		</div>
 	{:else}
 		<h1>Congratulation! You have finished the test</h1>
@@ -150,8 +179,30 @@
 </section>
 
 <style>
+	.container {
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+	.slider {
+		width: 90%;
+	}
 	.selected {
 		background-color: yellow;
+	}
+	.next {
+		margin-top: 50px;
+		width: 15em;
+		padding: 0;
+		display: flex;
+		background-color: skyblue;
+		align-items: center;
+		justify-content: center;
+		border: 0.2;
+		touch-action: manipulation;
+		font-size: 2rem;
+		cursor: pointer;
 	}
 	.chooser {
 		display: flex;
