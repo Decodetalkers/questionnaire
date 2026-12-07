@@ -67,6 +67,7 @@ export function finish_one(emotion: Emotion, index: number) {
   TaskList[emotion].splice(source_index, 1)
 }
 
+export const ORIGIN_SAMPLE : string = "origin_sample.wav"
 
 export function get_wav(model: Model, emotion: Emotion, index: number, weight: Weight): string {
   return `${model}/${emotion}/${weight}/sample_${index}.wav`

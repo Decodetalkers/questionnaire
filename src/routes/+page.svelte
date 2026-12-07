@@ -8,7 +8,8 @@
 		finish_one,
 		HubertState,
 		NoHubertState,
-		resetTasks
+		resetTasks,
+		ORIGIN_SAMPLE
 	} from './state.svelte';
 	import { onMount } from 'svelte';
 	let selected: Model | null = $state(null);
@@ -21,6 +22,22 @@
 	function select_model(model: Model) {
 		selected = model;
 	}
+
+	function download() {
+		let a = document.createElement('a');
+		a.href = `data:text/plain;charset=utf-8,${JSON.stringify(HubertState)}`;
+		a.download = 'hubert.json';
+		document.body.appendChild(a);
+		a.click();
+		document.body.removeChild(a);
+		a = document.createElement('a');
+		a.href = `data:text/plain;charset=utf-8,${JSON.stringify(NoHubertState)}`;
+		a.download = 'nohubert.json';
+		document.body.appendChild(a);
+		a.click();
+		document.body.removeChild(a);
+	}
+
 	function next() {
 		if (selected == undefined) {
 			alert('You have to choose one that you think is best');
@@ -64,6 +81,15 @@
 		<h1>
 			{Documents[result.index]}
 		</h1>
+		<div class="part">
+			<h2>Origin Sample</h2>
+			<audio controls>
+				<source
+					src={ORIGIN_SAMPLE}
+					type="audio/wav"
+				/>
+			</audio>
+		</div>
 		<div class="compare">
 			<div class="part">
 				<h2>Sample A</h2>
@@ -191,7 +217,7 @@
 	{:else}
 		<h1>Congratulation! You have finished the test</h1>
 		<h1>Please download the data</h1>
-		<button class="next" onclick={next}> Download </button>
+		<button class="next" onclick={download}> Download </button>
 	{/if}
 </section>
 
