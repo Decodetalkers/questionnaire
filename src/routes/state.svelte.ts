@@ -8,6 +8,13 @@ export type State = {
   score: number[]
 }
 
+export const PROGRESS = $state({
+  done : 0
+});
+
+export function resetTasks() {
+  PROGRESS.done = getDoneTasks();
+}
 
 export const HubertState: State = $state({
   vote: 0,
@@ -25,6 +32,15 @@ export const TaskList = $state({
   "sad": [...Array(50).keys()],
 })
 
+export const ALL_TASKS = 50 * 4;
+
+export function getDoneTasks(): number {
+  return ALL_TASKS - getResetTasks()
+}
+
+export function getResetTasks(): number {
+  return TaskList.sad.length + TaskList.surprise.length + TaskList.happy.length + TaskList.angry.length
+}
 
 function getRandomInt(max: number): number {
   return Math.floor(Math.random() * max);

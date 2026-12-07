@@ -5,7 +5,10 @@
 		type Result,
 		Documents,
 		type Model,
-		finish_one
+		finish_one,
+		HubertState,
+		NoHubertState,
+		resetTasks
 	} from './state.svelte';
 	import { onMount } from 'svelte';
 	let selected: Model | null = $state(null);
@@ -27,10 +30,23 @@
 			alert('You need to give a score which is not zero');
 			return;
 		}
+		if (result!.a_model == 'model_1d') {
+			NoHubertState.score.push(score_a);
+			HubertState.score.push(score_b);
+		} else {
+			NoHubertState.score.push(score_b);
+			HubertState.score.push(score_a);
+		}
+		if (selected == 'model_1d') {
+			NoHubertState.vote += 1;
+		} else {
+			HubertState.vote += 1;
+		}
 		finish_one(result!.emotion, result!.index);
 		score_b = 0;
 		score_a = 0;
-
+		selected = null;
+		resetTasks();
 		result = random_result();
 	}
 </script>
@@ -166,15 +182,16 @@
 					B
 				</button>
 			</div>
-			<p>The score of A = {score_a}</p>
+			<p>Similarity of A = {score_a}</p>
 			<input type="range" min="0" max="100" class="slider" bind:value={score_a} />
-			<p>The score of B = {score_b}</p>
+			<p>Similarity of B = {score_b}</p>
 			<input type="range" min="0" max="100" class="slider" bind:value={score_b} />
 			<button class="next" onclick={next}> Next </button>
 		</div>
 	{:else}
 		<h1>Congratulation! You have finished the test</h1>
 		<h1>Please download the data</h1>
+		<button class="next" onclick={next}> Download </button>
 	{/if}
 </section>
 
