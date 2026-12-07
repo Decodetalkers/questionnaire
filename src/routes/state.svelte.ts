@@ -1,8 +1,13 @@
+import Texts from "#lib/assets/synthesis2.txt?raw"
+
+export const Documents: string[] = Texts.split('\n')
+
 // NOTE: prefer left or right
 export type State = {
   vote: number,
   score: number[]
 }
+
 
 export const HubertState: State = $state({
   vote: 0,
@@ -13,19 +18,13 @@ export const NoHubertState: State = $state({
   score: []
 })
 
-export const HubertList = $state({
+export const TaskList = $state({
   "surprise": [...Array(50).keys()],
   "happy": [...Array(50).keys()],
   "angry": [...Array(50).keys()],
   "sad": [...Array(50).keys()],
 })
 
-export const NoHubertList = $state({
-  "surprise": [...Array(50).keys()],
-  "happy": [...Array(50).keys()],
-  "angry": [...Array(50).keys()],
-  "sad": [...Array(50).keys()],
-})
 
 function getRandomInt(max: number): number {
   return Math.floor(Math.random() * max);
@@ -38,38 +37,30 @@ export type Emotion = "surprise" | "happy" | "angry" | "sad"
 export type Weight = "w0.0" | "w0.3" | "w0.5" | "w0.7" | "w1.0"
 
 export type Result = {
-  model: Model,
+  a_model: Model,
+  b_model: Model,
   index: number,
   emotion: Emotion
 }
 
-export function finish_one(model: Model, emotion: Emotion, index: number) {
-  let list
-  if (model == "model_2d") {
-    list = HubertList
-  } else {
-    list = NoHubertList
-  }
-  const source_index = list[emotion].indexOf(index)
+export function finish_one(emotion: Emotion, index: number) {
+  const source_index = TaskList[emotion].indexOf(index)
   if (source_index == -1) {
     return
   }
-  list[emotion].splice(source_index, 1)
+  TaskList[emotion].splice(source_index, 1)
 }
 
-export function get_wav({ model, emotion, index }: Result, weight: Weight): string {
+
+export function get_wav(model: Model, emotion: Emotion, index: number, weight: Weight): string {
   return `${model}/${emotion}/${weight}/sample_${index}.wav`
 }
 
 export function is_finished(): boolean {
-  return HubertList.sad.length == 0
-    && HubertList.happy.length == 0
-    && HubertList.surprise.length == 0
-    && HubertList.angry.length == 0
-    && NoHubertList.sad.length == 0
-    && NoHubertList.happy.length == 0
-    && NoHubertList.surprise.length == 0
-    && NoHubertList.angry.length == 0
+  return TaskList.sad.length == 0
+    && TaskList.happy.length == 0
+    && TaskList.surprise.length == 0
+    && TaskList.angry.length == 0
 }
 
 export function random_result(): Result | undefined {
@@ -77,15 +68,15 @@ export function random_result(): Result | undefined {
     return undefined
   }
   while (true) {
-    let list
-    let model: Model;
+    let a_model: Model;
+    let b_model: Model;
     const model_rand = getRandomInt(2)
     if (model_rand % 2 == 0) {
-      model = "model_2d"
-      list = HubertList
+      a_model = "model_2d"
+      b_model = "model_1d"
     } else {
-      model = "model_1d"
-      list = NoHubertList
+      a_model = "model_1d"
+      b_model = "model_2d"
     }
     let emotion: Emotion
     const model_index = getRandomInt(4)
@@ -103,12 +94,12 @@ export function random_result(): Result | undefined {
         emotion = "sad"
         break;
     }
-    if (list[emotion].length == 0) {
+    if (TaskList[emotion].length == 0) {
       continue;
     }
-    const index = getRandomInt(list[emotion].length)
-    if (list[emotion].indexOf(index) != -1) {
-      return { model, index, emotion }
+    const index = getRandomInt(TaskList[emotion].length)
+    if (TaskList[emotion].indexOf(index) != -1) {
+      return { a_model, b_model, index, emotion }
     }
   }
 }
