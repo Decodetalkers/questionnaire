@@ -1,14 +1,17 @@
 <script lang="ts">
-	import Counter from './Counter.svelte';
-	import { random_result, get_wav, type Result, Documents } from './state.svelte';
+	import { random_result, get_wav, type Result, Documents, type Model } from './state.svelte';
 	import { onMount } from 'svelte';
 	function gain_result2(): Result | undefined {
 		return random_result();
 	}
+	let selected: Model | null = $state(null);
 	let result: Result | undefined = $state(undefined);
 	onMount(() => {
 		result = gain_result2();
 	});
+	function select_model(model: Model) {
+		selected = model;
+	}
 </script>
 
 <svelte:head>
@@ -125,12 +128,50 @@
 				</div>
 			</div>
 		</div>
+		<p>Which one do you think is better?</p>
+		<div class="chooser">
+			<button
+				class:selected={selected === result.a_model}
+				onclick={() => select_model(result!.a_model)}
+			>
+				A
+			</button>
+			<button
+				class:selected={selected === result.b_model}
+				onclick={() => select_model(result!.b_model)}
+			>
+				B
+			</button>
+		</div>
+	{:else}
+		<h1>Congratulation! You have finished the test</h1>
+		<h1>Please download the data</h1>
 	{/if}
-
-	<Counter />
 </section>
 
 <style>
+	.selected {
+		background-color: yellow;
+	}
+	.chooser {
+		display: flex;
+		flex-direction: row;
+		margin: 0 1rem;
+		gap: 10px;
+	}
+
+	.chooser button {
+		width: 10em;
+		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border: 0.2;
+		touch-action: manipulation;
+		font-size: 2rem;
+		cursor: pointer;
+	}
+
 	section {
 		display: flex;
 		flex-direction: column;
