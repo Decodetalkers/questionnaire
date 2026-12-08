@@ -24,7 +24,7 @@ export default defineConfig({
         strict: true
       }),
       paths: {
-        base: process.argv.includes('dev') ? '' : `/${process.env.BASE_PATH}`
+        base: process.argv.includes('dev') ? '' : process.env.BASE_PATH as `/${string}`
       },
     })
   ]
