@@ -9,11 +9,45 @@ export type State = {
 }
 
 export const PROGRESS = $state({
-  done : 0
+  done: 0
 });
 
 export function resetTasks() {
+  localStorage.removeItem("q_tasklist");
+  localStorage.removeItem("q_hubert_state");
+  localStorage.removeItem("q_nohubert_state");
+  PROGRESS.done = 0;
+  initTasks();
+}
+
+export function updateTasks() {
+  localStorage.setItem("q_tasklist", JSON.stringify(TaskList));
+  localStorage.setItem("q_hubert_state", JSON.stringify(HubertState));
+  localStorage.setItem("q_nohubert_state", JSON.stringify(NoHubertState));
   PROGRESS.done = getDoneTasks();
+}
+
+export function initTasks() {
+  const tasklist = localStorage.getItem("q_tasklist");
+  if (tasklist) {
+    const list: typeof TaskList = JSON.parse(tasklist);
+    TaskList.sad = list.sad;
+    TaskList.angry = list.angry;
+    TaskList.happy = list.happy;
+    TaskList.surprise = list.surprise;
+  }
+  const hubert_state = localStorage.getItem("q_hubert_state");
+  if (hubert_state) {
+    const state: State = JSON.parse(hubert_state);
+    HubertState.vote = state.vote;
+    HubertState.score = state.score;
+  }
+  const nohubert_state = localStorage.getItem("q_nohubert_state");
+  if (nohubert_state) {
+    const state: State = JSON.parse(nohubert_state);
+    NoHubertState.vote = state.vote;
+    NoHubertState.score = state.score;
+  }
 }
 
 export const HubertState: State = $state({
@@ -67,7 +101,7 @@ export function finish_one(emotion: Emotion, index: number) {
   TaskList[emotion].splice(source_index, 1)
 }
 
-export const ORIGIN_SAMPLE : string = "origin_sample.wav"
+export const ORIGIN_SAMPLE: string = "origin_sample.wav"
 
 export function get_wav(model: Model, emotion: Emotion, index: number, weight: Weight): string {
   return `${model}/${emotion}/${weight}/sample_${index}.wav`

@@ -8,8 +8,9 @@
 		finish_one,
 		HubertState,
 		NoHubertState,
-		resetTasks,
-		ORIGIN_SAMPLE
+		updateTasks,
+		ORIGIN_SAMPLE,
+		initTasks
 	} from './state.svelte';
 	import { onMount } from 'svelte';
 	let selected: Model | null = $state(null);
@@ -18,6 +19,7 @@
 	let score_b: number = $state(0);
 	onMount(() => {
 		result = random_result();
+		initTasks();
 	});
 	function select_model(model: Model) {
 		selected = model;
@@ -63,7 +65,7 @@
 		score_b = 0;
 		score_a = 0;
 		selected = null;
-		resetTasks();
+		updateTasks();
 		result = random_result();
 	}
 </script>
@@ -84,10 +86,7 @@
 		<div class="part">
 			<h2>Origin Sample</h2>
 			<audio controls>
-				<source
-					src={ORIGIN_SAMPLE}
-					type="audio/wav"
-				/>
+				<source src={ORIGIN_SAMPLE} type="audio/wav" />
 			</audio>
 		</div>
 		<div class="compare">

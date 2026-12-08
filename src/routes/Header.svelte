@@ -1,29 +1,25 @@
 <script lang="ts">
-	import { PROGRESS, ALL_TASKS } from './state.svelte';
+	import { PROGRESS, ALL_TASKS, resetTasks } from './state.svelte';
+	async function resetTasksAndReload() {
+		resetTasks();
+		await navigation.reload().finished;
+	}
 </script>
 
 <header>
-	<div class="task_left">
-		<input
-			type="range"
-			min="0"
-			max={ALL_TASKS}
-			class="slider"
-			bind:value={PROGRESS.done}
-			disabled
-		/>
-	</div>
+	<input type="range" min="0" max={ALL_TASKS} class="slider" bind:value={PROGRESS.done} disabled />
+	<button onclick={resetTasksAndReload}> Reset </button>
 </header>
 
 <style>
 	header {
+		width: 100%;
 		display: flex;
 		justify-content: space-between;
-	}
-	.task_left {
-		width: 100%;
+		align-items: center;
+		gap: 3px;
 		input {
-			width: 100%;
+			flex: 8;
 		}
 		input[type='range']::range-progress {
 			background-color: red;
@@ -42,6 +38,16 @@
 		input[type='range']::-webkit-progress-value {
 			background-color: skyblue;
 			height: 100%;
+		}
+		button {
+			padding: 0;
+			display: flex;
+			background-color: skyblue;
+			align-items: center;
+			justify-content: center;
+			touch-action: manipulation;
+			cursor: pointer;
+			flex: 2;
 		}
 	}
 </style>
