@@ -10,9 +10,68 @@
 		NoHubertState,
 		updateTasks,
 		ORIGIN_SAMPLE,
-		initTasks
+		initTasks,
+		type Weight
 	} from './state.svelte';
 	import { onMount } from 'svelte';
+	type TwoModel = 'a_model' | 'b_model';
+	type Source = {
+		[weight in Weight]: {
+			src: string | null;
+			player: HTMLAudioElement | null;
+		};
+	};
+	type SourceData = {
+		[model in TwoModel]: Source;
+	};
+	let SourceDataBase: SourceData = $state({
+		a_model: {
+			'w0.0': {
+				src: null,
+				player: null
+			},
+			'w0.3': {
+				src: null,
+				player: null
+			},
+			'w0.5': {
+			src: null,
+			player : null
+			},
+			'w0.7':  {
+			src: null,
+			player: null
+			},
+			'w1.0':  {
+				src: null,
+				player: null
+			}
+		},
+		b_model: {
+			'w0.0': {
+				src: null,
+				player: null
+			},
+			'w0.3': {
+				src: null,
+				player: null
+			},
+			'w0.5': {
+			src: null,
+			player : null
+			},
+			'w0.7':  {
+			src: null,
+			player: null
+			},
+			'w1.0':  {
+				src: null,
+				player: null
+			}
+		},
+
+	});
+	const weights: Weight[] = ['w0.0', 'w0.3', 'w0.5', 'w0.7', 'w1.0'];
 	let selected: Model | null = $state(null);
 	let result: Result | undefined = $state(undefined);
 	let score_a: number = $state(0);
@@ -20,7 +79,36 @@
 	onMount(() => {
 		result = random_result();
 		initTasks();
+
+		if (!result) {
+			return;
+		}
+		load_database(result);
 	});
+
+	function load_database(result: Result) {
+		SourceDataBase.a_model['w0.0'].src = get_wav(result.a_model, result.emotion, result.index, 'w0.0');
+		SourceDataBase.a_model['w0.0'].player?.load();
+		SourceDataBase.a_model['w0.3'].src = get_wav(result.a_model, result.emotion, result.index, 'w0.3');
+		SourceDataBase.a_model['w0.3'].player?.load();
+		SourceDataBase.a_model['w0.5'].src = get_wav(result.a_model, result.emotion, result.index, 'w0.5');
+		SourceDataBase.a_model['w0.5'].player?.load();
+		SourceDataBase.a_model['w0.7'].src = get_wav(result.a_model, result.emotion, result.index, 'w0.7');
+		SourceDataBase.a_model['w0.7'].player?.load();
+		SourceDataBase.a_model['w1.0'].src = get_wav(result.a_model, result.emotion, result.index, 'w1.0');
+		SourceDataBase.a_model['w1.0'].player?.load();
+
+		SourceDataBase.b_model['w0.0'].src = get_wav(result.b_model, result.emotion, result.index, 'w0.0');
+		SourceDataBase.b_model['w0.0'].player?.load();
+		SourceDataBase.b_model['w0.3'].src = get_wav(result.b_model, result.emotion, result.index, 'w0.3');
+		SourceDataBase.b_model['w0.3'].player?.load();
+		SourceDataBase.b_model['w0.5'].src = get_wav(result.b_model, result.emotion, result.index, 'w0.5');
+		SourceDataBase.b_model['w0.5'].player?.load();
+		SourceDataBase.b_model['w0.7'].src = get_wav(result.b_model, result.emotion, result.index, 'w0.7');
+		SourceDataBase.b_model['w0.7'].player?.load();
+		SourceDataBase.b_model['w1.0'].src = get_wav(result.b_model, result.emotion, result.index, 'w1.0');
+		SourceDataBase.b_model['w1.0'].player?.load();
+	}
 	function select_model(model: Model) {
 		selected = model;
 	}
@@ -67,6 +155,10 @@
 		selected = null;
 		updateTasks();
 		result = random_result();
+		if (!result) {
+			return;
+		}
+		load_database(result)
 	}
 </script>
 
@@ -92,102 +184,25 @@
 		<div class="compare">
 			<div class="part">
 				<h2>Sample A</h2>
-				<div class="weight">
-					<h3>W 0.0</h3>
-					<audio controls>
-						<source
-							src={get_wav(result.a_model, result.emotion, result.index, 'w0.0')}
-							type="audio/wav"
-						/>
-					</audio>
-				</div>
-
-				<div class="weight">
-					<h3>W 0.3</h3>
-					<audio controls>
-						<source
-							src={get_wav(result.a_model, result.emotion, result.index, 'w0.3')}
-							type="audio/wav"
-						/>
-					</audio>
-				</div>
-				<div class="weight">
-					<h3>W 0.5</h3>
-					<audio controls>
-						<source
-							src={get_wav(result.a_model, result.emotion, result.index, 'w0.5')}
-							type="audio/wav"
-						/>
-					</audio>
-				</div>
-				<div class="weight">
-					<h3>W 0.7</h3>
-					<audio controls>
-						<source
-							src={get_wav(result.a_model, result.emotion, result.index, 'w0.7')}
-							type="audio/wav"
-						/>
-					</audio>
-				</div>
-				<div class="weight">
-					<h3>W 1.0</h3>
-					<audio controls>
-						<source
-							src={get_wav(result.a_model, result.emotion, result.index, 'w1.0')}
-							type="audio/wav"
-						/>
-					</audio>
-				</div>
+				{#each weights as weight}
+					<div class="weight">
+						<h3>Weight {weight}</h3>
+						<audio controls bind:this={SourceDataBase.a_model[weight].player}>
+							<source src={SourceDataBase.a_model[weight].src} type="audio/wav" />
+						</audio>
+					</div>
+				{/each}
 			</div>
 			<div class="part">
 				<h2>Sample B</h2>
-				<div class="weight">
-					<h3>W 0.0</h3>
-					<audio controls>
-						<source
-							src={get_wav(result.b_model, result.emotion, result.index, 'w0.0')}
-							type="audio/wav"
-						/>
-					</audio>
-				</div>
-
-				<div class="weight">
-					<h3>W 0.3</h3>
-					<audio controls>
-						<source
-							src={get_wav(result.b_model, result.emotion, result.index, 'w0.3')}
-							type="audio/wav"
-						/>
-					</audio>
-				</div>
-
-				<div class="weight">
-					<h3>W 0.5</h3>
-					<audio controls>
-						<source
-							src={get_wav(result.b_model, result.emotion, result.index, 'w0.5')}
-							type="audio/wav"
-						/>
-					</audio>
-				</div>
-				<div class="weight">
-					<h3>W 0.7</h3>
-					<audio controls>
-						<source
-							src={get_wav(result.b_model, result.emotion, result.index, 'w0.7')}
-							type="audio/wav"
-						/>
-					</audio>
-				</div>
-				<div class="weight">
-					<h3>W 1.0</h3>
-					<audio controls>
-						<source
-							src={get_wav(result.b_model, result.emotion, result.index, 'w1.0')}
-							type="audio/wav"
-						/>
-					</audio>
-				</div>
+				{#each weights as weight}
+					<div class="weight">
+						<h3>Weight {weight}</h3>
+						<audio controls bind:this={SourceDataBase.b_model[weight].player}>
+							<source src={SourceDataBase.b_model[weight].src} type="audio/wav" />
+						</audio>
+					</div>
+				{/each}
 			</div>
 		</div>
 
