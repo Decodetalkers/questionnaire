@@ -225,8 +225,10 @@
     }
     if (selected.target == 'model_1d') {
       NoHubertState.target_vote += 1;
+      NoHubertState[`${result!.emotion}_vote`] += 1;
     } else {
       HubertState.target_vote += 1;
+      HubertState[`${result!.emotion}_vote`] += 1;
     }
     finish_one(result!.emotion, result!.index);
     score_b = 0;
@@ -260,7 +262,7 @@
     </h1>
     <p>
       本実験は感情の段階感の良さを測る。まずは本来のNeutralの音声を提供し、聞いてもらう。そしてAとBの中にNeutral、{result.emotion}、階段感が一番伝わるものを選択する。そして本来の音声特徴の維持能力の良さを1から５までの点数で評判する。
-			注意することろは感情を伝わるとき、他の感情が混ぜているかどうかは重要なポイントである。
+      注意することろは感情を伝わるとき、他の感情が混ぜているかどうかは重要なポイントである。
     </p>
     <div class="part">
       <h2>Origin Sample</h2>

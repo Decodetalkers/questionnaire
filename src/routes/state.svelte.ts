@@ -7,6 +7,10 @@ export type State = {
   vote: number;
   neutral_vote: number;
   target_vote: number;
+  surprise_vote: number;
+  happy_vote: number;
+  angry_vote: number;
+  sad_vote: number;
   score: number[];
 };
 
@@ -45,6 +49,10 @@ export function initTasks() {
     HubertState.score = state.score;
     HubertState.target_vote = state.target_vote;
     HubertState.neutral_vote = state.neutral_vote;
+    HubertState.surprise_vote = state.surprise_vote;
+    HubertState.happy_vote = state.happy_vote;
+    HubertState.angry_vote = state.angry_vote;
+    HubertState.sad_vote = state.sad_vote;
   }
   const nohubert_state = localStorage.getItem('q_nohubert_state');
   if (nohubert_state) {
@@ -53,6 +61,10 @@ export function initTasks() {
     NoHubertState.score = state.score;
     NoHubertState.target_vote = state.target_vote;
     NoHubertState.neutral_vote = state.neutral_vote;
+    HubertState.surprise_vote = state.surprise_vote;
+    HubertState.happy_vote = state.happy_vote;
+    HubertState.angry_vote = state.angry_vote;
+    HubertState.sad_vote = state.sad_vote;
   }
 }
 
@@ -60,12 +72,20 @@ export const HubertState: State = $state({
   vote: 0,
   neutral_vote: 0,
   target_vote: 0,
+  surprise_vote: 0,
+  happy_vote: 0,
+  angry_vote: 0,
+  sad_vote: 0,
   score: []
 });
 export const NoHubertState: State = $state({
   vote: 0,
   neutral_vote: 0,
   target_vote: 0,
+  surprise_vote: 0,
+  happy_vote: 0,
+  angry_vote: 0,
+  sad_vote: 0,
   score: []
 });
 
