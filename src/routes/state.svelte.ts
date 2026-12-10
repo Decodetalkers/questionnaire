@@ -5,6 +5,8 @@ export const Documents: string[] = Texts.split('\n');
 // NOTE: prefer left or right
 export type State = {
   vote: number;
+  neutral_vote: number;
+  target_vote: number;
   score: number[];
 };
 
@@ -41,21 +43,29 @@ export function initTasks() {
     const state: State = JSON.parse(hubert_state);
     HubertState.vote = state.vote;
     HubertState.score = state.score;
+    HubertState.target_vote = state.target_vote;
+    HubertState.neutral_vote = state.neutral_vote;
   }
   const nohubert_state = localStorage.getItem('q_nohubert_state');
   if (nohubert_state) {
     const state: State = JSON.parse(nohubert_state);
     NoHubertState.vote = state.vote;
     NoHubertState.score = state.score;
+    NoHubertState.target_vote = state.target_vote;
+    NoHubertState.neutral_vote = state.neutral_vote;
   }
 }
 
 export const HubertState: State = $state({
   vote: 0,
+  neutral_vote: 0,
+  target_vote: 0,
   score: []
 });
 export const NoHubertState: State = $state({
   vote: 0,
+  neutral_vote: 0,
+  target_vote: 0,
   score: []
 });
 
@@ -107,6 +117,10 @@ export const ORIGIN_SAMPLE: string = 'origin_sample.wav';
 
 export function get_wav(model: Model, emotion: Emotion, index: number, weight: Weight): string {
   return `${model}/${emotion}/${weight}/sample_${index}.wav`;
+}
+
+export function get_neutral_wav(index: number): string {
+  return `origin/source_${index}.wav`;
 }
 
 export function is_finished(): boolean {

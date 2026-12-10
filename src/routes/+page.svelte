@@ -2,6 +2,7 @@
   import {
     random_result,
     get_wav,
+    get_neutral_wav,
     type Result,
     Documents,
     type Model,
@@ -9,12 +10,10 @@
     HubertState,
     NoHubertState,
     updateTasks,
-    ORIGIN_SAMPLE,
     initTasks,
     type Weight
   } from './state.svelte';
   import { onMount } from 'svelte';
-  type TwoModel = 'a_model' | 'b_model';
   type Source = {
     [weight in Weight]: {
       src: string | null;
@@ -22,9 +21,18 @@
     };
   };
   type SourceData = {
-    [model in TwoModel]: Source;
+    neutral: {
+      src: string | null;
+      player: HTMLAudioElement | null;
+    };
+    a_model: Source;
+    b_model: Source;
   };
   let SourceDataBase: SourceData = $state({
+    neutral: {
+      src: null,
+      player: null
+    },
     a_model: {
       'w0.0': {
         src: null,
@@ -71,7 +79,16 @@
     }
   });
   const weights: Weight[] = ['w0.0', 'w0.3', 'w0.5', 'w0.7', 'w1.0'];
-  let selected: Model | null = $state(null);
+
+  type SelectType = 'base' | 'neutral' | 'target';
+  type SelectModel = {
+    [ty in SelectType]: Model | null;
+  };
+  let selected: SelectModel = $state({
+    base: null,
+    neutral: null,
+    target: null
+  });
   let result: Result | undefined = $state(undefined);
   let score_a: number = $state(0);
   let score_b: number = $state(0);
@@ -157,9 +174,12 @@
       'w1.0'
     );
     SourceDataBase.b_model['w1.0'].player?.load();
+
+    SourceDataBase.neutral.src = get_neutral_wav(result.index);
+    SourceDataBase.neutral.player?.load();
   }
-  function select_model(model: Model) {
-    selected = model;
+  function select_model(model: Model, tp: SelectType) {
+    selected[tp] = model;
   }
 
   function download() {
@@ -178,7 +198,7 @@
   }
 
   function next() {
-    if (selected == undefined) {
+    if (selected.base == null || selected.target == null || selected.neutral == null) {
       alert('You have to choose one that you think is best');
       return;
     }
@@ -193,15 +213,29 @@
       NoHubertState.score.push(score_b);
       HubertState.score.push(score_a);
     }
-    if (selected == 'model_1d') {
+    if (selected.base == 'model_1d') {
       NoHubertState.vote += 1;
     } else {
       HubertState.vote += 1;
     }
+    if (selected.neutral == 'model_1d') {
+      NoHubertState.neutral_vote += 1;
+    } else {
+      HubertState.neutral_vote += 1;
+    }
+    if (selected.target == 'model_1d') {
+      NoHubertState.target_vote += 1;
+    } else {
+      HubertState.target_vote += 1;
+    }
     finish_one(result!.emotion, result!.index);
     score_b = 0;
     score_a = 0;
-    selected = null;
+    selected = {
+      base: null,
+      neutral: null,
+      target: null
+    };
     updateTasks();
     result = random_result();
     if (!result) {
@@ -225,13 +259,13 @@
       {Documents[result.index]}
     </h1>
     <p>
-      Decide A and B which will be better. W0.0 - W1.0 is the weight of emotion. W0.0 should be pure
-      neutral, and w1.0 should contains the target emotion
+      本実験は感情の段階感の良さを測る。まずは本来のNeutralの音声を提供し、聞いてもらう。そしてAとBの中にNeutral、{result.emotion}、階段感が一番伝わるものを選択する。そして本来の音声特徴の維持能力の良さを1から５までの点数で評判する。
+			注意することろは感情を伝わるとき、他の感情が混ぜているかどうかは重要なポイントである。
     </p>
     <div class="part">
       <h2>Origin Sample</h2>
-      <audio controls>
-        <source src={ORIGIN_SAMPLE} type="audio/wav" />
+      <audio controls bind:this={SourceDataBase.neutral.player}>
+        <source src={SourceDataBase.neutral.src} type="audio/wav" />
       </audio>
     </div>
     <div class="compare">
@@ -260,25 +294,55 @@
     </div>
 
     <div class="container">
-      <p>Which one do you think is better?</p>
+      <p>どちらの感情は一番段階感がある?</p>
       <div class="chooser">
         <button
-          class:selected={selected === result.a_model}
-          onclick={() => select_model(result!.a_model)}
+          class:selected={selected.base === result.a_model}
+          onclick={() => select_model(result!.a_model, 'base')}
         >
           A
         </button>
         <button
-          class:selected={selected === result.b_model}
-          onclick={() => select_model(result!.b_model)}
+          class:selected={selected.base === result.b_model}
+          onclick={() => select_model(result!.b_model, 'base')}
         >
           B
         </button>
       </div>
-      <p>Similarity of A = {score_a}</p>
-      <input type="range" min="0" max="100" class="slider" bind:value={score_a} />
-      <p>Similarity of B = {score_b}</p>
-      <input type="range" min="0" max="100" class="slider" bind:value={score_b} />
+      <p>どちらのW0.0のところはNeutralが一番伝わる?</p>
+      <div class="chooser">
+        <button
+          class:selected={selected.neutral === result.a_model}
+          onclick={() => select_model(result!.a_model, 'neutral')}
+        >
+          A
+        </button>
+        <button
+          class:selected={selected.neutral === result.b_model}
+          onclick={() => select_model(result!.b_model, 'neutral')}
+        >
+          B
+        </button>
+      </div>
+      <p>どちらのW1.0のところは{result.emotion}が一番伝わる?</p>
+      <div class="chooser">
+        <button
+          class:selected={selected.target === result.a_model}
+          onclick={() => select_model(result!.a_model, 'target')}
+        >
+          A
+        </button>
+        <button
+          class:selected={selected.target === result.b_model}
+          onclick={() => select_model(result!.b_model, 'target')}
+        >
+          B
+        </button>
+      </div>
+      <p>Aと本来の音声の類似度 : {score_a}</p>
+      <input type="range" min="0" max="5" class="slider" bind:value={score_a} />
+      <p>Bと本来の音声の類似度 : {score_b}</p>
+      <input type="range" min="0" max="5" class="slider" bind:value={score_b} />
       <button class="next" onclick={next}> Next </button>
     </div>
   {:else}
