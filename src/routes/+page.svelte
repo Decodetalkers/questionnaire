@@ -35,14 +35,14 @@
 				player: null
 			},
 			'w0.5': {
-			src: null,
-			player : null
+				src: null,
+				player: null
 			},
-			'w0.7':  {
-			src: null,
-			player: null
+			'w0.7': {
+				src: null,
+				player: null
 			},
-			'w1.0':  {
+			'w1.0': {
 				src: null,
 				player: null
 			}
@@ -57,19 +57,18 @@
 				player: null
 			},
 			'w0.5': {
-			src: null,
-			player : null
+				src: null,
+				player: null
 			},
-			'w0.7':  {
-			src: null,
-			player: null
+			'w0.7': {
+				src: null,
+				player: null
 			},
-			'w1.0':  {
+			'w1.0': {
 				src: null,
 				player: null
 			}
-		},
-
+		}
 	});
 	const weights: Weight[] = ['w0.0', 'w0.3', 'w0.5', 'w0.7', 'w1.0'];
 	let selected: Model | null = $state(null);
@@ -87,26 +86,76 @@
 	});
 
 	function load_database(result: Result) {
-		SourceDataBase.a_model['w0.0'].src = get_wav(result.a_model, result.emotion, result.index, 'w0.0');
+		SourceDataBase.a_model['w0.0'].src = get_wav(
+			result.a_model,
+			result.emotion,
+			result.index,
+			'w0.0'
+		);
 		SourceDataBase.a_model['w0.0'].player?.load();
-		SourceDataBase.a_model['w0.3'].src = get_wav(result.a_model, result.emotion, result.index, 'w0.3');
+		SourceDataBase.a_model['w0.3'].src = get_wav(
+			result.a_model,
+			result.emotion,
+			result.index,
+			'w0.3'
+		);
 		SourceDataBase.a_model['w0.3'].player?.load();
-		SourceDataBase.a_model['w0.5'].src = get_wav(result.a_model, result.emotion, result.index, 'w0.5');
+		SourceDataBase.a_model['w0.5'].src = get_wav(
+			result.a_model,
+			result.emotion,
+			result.index,
+			'w0.5'
+		);
 		SourceDataBase.a_model['w0.5'].player?.load();
-		SourceDataBase.a_model['w0.7'].src = get_wav(result.a_model, result.emotion, result.index, 'w0.7');
+		SourceDataBase.a_model['w0.7'].src = get_wav(
+			result.a_model,
+			result.emotion,
+			result.index,
+			'w0.7'
+		);
 		SourceDataBase.a_model['w0.7'].player?.load();
-		SourceDataBase.a_model['w1.0'].src = get_wav(result.a_model, result.emotion, result.index, 'w1.0');
+		SourceDataBase.a_model['w1.0'].src = get_wav(
+			result.a_model,
+			result.emotion,
+			result.index,
+			'w1.0'
+		);
 		SourceDataBase.a_model['w1.0'].player?.load();
 
-		SourceDataBase.b_model['w0.0'].src = get_wav(result.b_model, result.emotion, result.index, 'w0.0');
+		SourceDataBase.b_model['w0.0'].src = get_wav(
+			result.b_model,
+			result.emotion,
+			result.index,
+			'w0.0'
+		);
 		SourceDataBase.b_model['w0.0'].player?.load();
-		SourceDataBase.b_model['w0.3'].src = get_wav(result.b_model, result.emotion, result.index, 'w0.3');
+		SourceDataBase.b_model['w0.3'].src = get_wav(
+			result.b_model,
+			result.emotion,
+			result.index,
+			'w0.3'
+		);
 		SourceDataBase.b_model['w0.3'].player?.load();
-		SourceDataBase.b_model['w0.5'].src = get_wav(result.b_model, result.emotion, result.index, 'w0.5');
+		SourceDataBase.b_model['w0.5'].src = get_wav(
+			result.b_model,
+			result.emotion,
+			result.index,
+			'w0.5'
+		);
 		SourceDataBase.b_model['w0.5'].player?.load();
-		SourceDataBase.b_model['w0.7'].src = get_wav(result.b_model, result.emotion, result.index, 'w0.7');
+		SourceDataBase.b_model['w0.7'].src = get_wav(
+			result.b_model,
+			result.emotion,
+			result.index,
+			'w0.7'
+		);
 		SourceDataBase.b_model['w0.7'].player?.load();
-		SourceDataBase.b_model['w1.0'].src = get_wav(result.b_model, result.emotion, result.index, 'w1.0');
+		SourceDataBase.b_model['w1.0'].src = get_wav(
+			result.b_model,
+			result.emotion,
+			result.index,
+			'w1.0'
+		);
 		SourceDataBase.b_model['w1.0'].player?.load();
 	}
 	function select_model(model: Model) {
@@ -158,7 +207,7 @@
 		if (!result) {
 			return;
 		}
-		load_database(result)
+		load_database(result);
 	}
 </script>
 
@@ -175,6 +224,10 @@
 		<h1>
 			{Documents[result.index]}
 		</h1>
+		<p>
+			Decide A and B which will be better. W0.0 - W1.0 is the weight of emotion. W0.0 should be pure
+			neutral, and w1.0 should contains the target emotion
+		</p>
 		<div class="part">
 			<h2>Origin Sample</h2>
 			<audio controls>
