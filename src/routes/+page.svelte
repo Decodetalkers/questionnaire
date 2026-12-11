@@ -9,6 +9,7 @@
     finish_one,
     HubertState,
     NoHubertState,
+    FaireState,
     updateTasks,
     initTasks,
     type Weight
@@ -82,7 +83,7 @@
 
   type SelectType = 'base' | 'neutral' | 'target';
   type SelectModel = {
-    [ty in SelectType]: Model | null;
+    [ty in SelectType]: Model | 'fair' | null;
   };
   let selected: SelectModel = $state({
     base: null,
@@ -178,7 +179,7 @@
     SourceDataBase.neutral.src = get_neutral_wav(result.index);
     SourceDataBase.neutral.player?.load();
   }
-  function select_model(model: Model, tp: SelectType) {
+  function select_model(model: Model | 'fair', tp: SelectType) {
     selected[tp] = model;
   }
 
@@ -215,20 +216,27 @@
     }
     if (selected.base == 'model_1d') {
       NoHubertState.vote += 1;
-    } else {
+    } else if ((selected.base = 'model_2d')) {
       HubertState.vote += 1;
+    } else {
+      FaireState.vote += 1;
     }
     if (selected.neutral == 'model_1d') {
       NoHubertState.neutral_vote += 1;
-    } else {
+    } else if ((selected.base = 'model_2d')) {
       HubertState.neutral_vote += 1;
+    } else {
+      FaireState.neutral_vote += 1;
     }
     if (selected.target == 'model_1d') {
       NoHubertState.target_vote += 1;
       NoHubertState[`${result!.emotion}_vote`] += 1;
-    } else {
+    } else if ((selected.base = 'model_2d')) {
       HubertState.target_vote += 1;
       HubertState[`${result!.emotion}_vote`] += 1;
+    } else {
+      FaireState.target_vote += 1;
+      FaireState[`${result!.emotion}_vote`] += 1;
     }
     finish_one(result!.emotion, result!.index);
     score_b = 0;
@@ -261,9 +269,9 @@
       {Documents[result.index]}
     </h1>
     <p>
-      本実験は感情の段階感の良さを測る。まずは本来のNeutralの音声を提供し、聞いてもらう。そしてAとBの中にNeutral、{result.emotion}、階段感が一番伝わるものを選択する。そして本来の音声特徴の維持能力の良さを1から５までの点数で評判する。
-      注意することろは感情を伝わるとき、他の感情が混ぜているかどうかは重要なポイントである。
+      本実験は感情の段階感の良さを測る。まずは本来のNeutralの音声を提供し、聞いてもらう。そしてAとBの中にNeutral、{result.emotion}、段階感が一番伝わるものを選択する。そして話者性が維持できているかどうか、内容が維持できているかどうか、を1から５までの点数で評価する。
     </p>
+    <p>感情が伝わるとき、他の感情が混ざっていないかどうかを注意してほしい。もし他の感情感情が混ざっているように感じるなら、評価を下げてください</p>
     <div class="part">
       <h2>Origin Sample</h2>
       <audio controls bind:this={SourceDataBase.neutral.player}>
@@ -310,6 +318,12 @@
         >
           B
         </button>
+        <button
+          class:selected={selected.base === result.b_model}
+          onclick={() => select_model('fair', 'base')}
+        >
+          わからない
+        </button>
       </div>
       <p>どちらのW0.0のところはNeutralが一番伝わる?</p>
       <div class="chooser">
@@ -325,6 +339,12 @@
         >
           B
         </button>
+        <button
+          class:selected={selected.base === result.b_model}
+          onclick={() => select_model('fair', 'neutral')}
+        >
+          わからない
+        </button>
       </div>
       <p>どちらのW1.0のところは{result.emotion}が一番伝わる?</p>
       <div class="chooser">
@@ -339,6 +359,12 @@
           onclick={() => select_model(result!.b_model, 'target')}
         >
           B
+        </button>
+        <button
+          class:selected={selected.base === result.b_model}
+          onclick={() => select_model('fair', 'target')}
+        >
+          わからない
         </button>
       </div>
       <p>
