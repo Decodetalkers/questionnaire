@@ -24,6 +24,7 @@ export function resetTasks() {
   localStorage.removeItem('q_tasklist');
   localStorage.removeItem('q_hubert_state');
   localStorage.removeItem('q_nohubert_state');
+  localStorage.removeItem('q_fair_state');
   PROGRESS.done = 0;
   initTasks();
 }
@@ -32,6 +33,7 @@ export function updateTasks() {
   localStorage.setItem('q_tasklist', JSON.stringify(TaskList));
   localStorage.setItem('q_hubert_state', JSON.stringify(HubertState));
   localStorage.setItem('q_nohubert_state', JSON.stringify(NoHubertState));
+  localStorage.setItem('q_fair_state', JSON.stringify(FaireState));
   PROGRESS.done = getDoneTasks();
 }
 
