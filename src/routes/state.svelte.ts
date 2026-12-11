@@ -14,7 +14,7 @@ export type State = {
   score: number[];
 };
 
-export type FairVoteState = Omit<State, "score">;
+export type FairVoteState = Omit<State, 'score'>;
 
 export const PROGRESS = $state({
   done: 0
@@ -103,7 +103,7 @@ export const FaireState: FairVoteState = $state({
   surprise_vote: 0,
   happy_vote: 0,
   angry_vote: 0,
-  sad_vote: 0,
+  sad_vote: 0
 });
 
 export const NoHubertState: State = $state({

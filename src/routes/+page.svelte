@@ -216,14 +216,14 @@
     }
     if (selected.base == 'model_1d') {
       NoHubertState.vote += 1;
-    } else if ((selected.base = 'model_2d')) {
+    } else if (selected.base == 'model_2d') {
       HubertState.vote += 1;
     } else {
       FaireState.vote += 1;
     }
     if (selected.neutral == 'model_1d') {
       NoHubertState.neutral_vote += 1;
-    } else if ((selected.base = 'model_2d')) {
+    } else if (selected.base == 'model_2d') {
       HubertState.neutral_vote += 1;
     } else {
       FaireState.neutral_vote += 1;
@@ -231,7 +231,7 @@
     if (selected.target == 'model_1d') {
       NoHubertState.target_vote += 1;
       NoHubertState[`${result!.emotion}_vote`] += 1;
-    } else if ((selected.base = 'model_2d')) {
+    } else if (selected.base == 'model_2d') {
       HubertState.target_vote += 1;
       HubertState[`${result!.emotion}_vote`] += 1;
     } else {
