@@ -8,7 +8,7 @@
 
 <header>
   <progress max={ALL_TASKS} value={PROGRESS.done}> </progress>
-  <button onclick={resetTasksAndReload}> Reset </button>
+  <button onclick={resetTasksAndReload}> Reset {PROGRESS.done} / {ALL_TASKS}</button>
 </header>
 
 <style>
