@@ -271,7 +271,9 @@
     <p>
       本実験は感情の段階感の良さを測る。まずは本来のNeutralの音声を提供し、聞いてもらう。そしてAとBの中にNeutral、{result.emotion}、段階感が一番伝わるものを選択する。そして話者性が維持できているかどうか、内容が維持できているかどうか、を1から５までの点数で評価する。
     </p>
-    <p>感情が伝わるとき、他の感情が混ざっていないかどうかを注意してほしい。もし他の感情感情が混ざっているように感じるなら、評価を下げてください</p>
+    <p>
+      感情が伝わるとき、他の感情が混ざっていないかどうかを注意してほしい。もし他の感情感情が混ざっているように感じるなら、評価を下げてください
+    </p>
     <div class="part">
       <h2>Origin Sample</h2>
       <audio controls bind:this={SourceDataBase.neutral.player}>
@@ -319,7 +321,7 @@
           B
         </button>
         <button
-          class:selected={selected.base === result.b_model}
+          class:selected={selected.base === 'fair'}
           onclick={() => select_model('fair', 'base')}
         >
           わからない
@@ -340,7 +342,7 @@
           B
         </button>
         <button
-          class:selected={selected.base === result.b_model}
+          class:selected={selected.neutral === 'fair'}
           onclick={() => select_model('fair', 'neutral')}
         >
           わからない
@@ -361,7 +363,7 @@
           B
         </button>
         <button
-          class:selected={selected.base === result.b_model}
+          class:selected={selected.target === 'fair'}
           onclick={() => select_model('fair', 'target')}
         >
           わからない
