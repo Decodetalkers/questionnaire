@@ -66,6 +66,7 @@ export function initTasks() {
     HubertState.angry_vote = state.angry_vote;
     HubertState.sad_vote = state.sad_vote;
   }
+  PROGRESS.done = getDoneTasks();
 }
 
 export const HubertState: State = $state({

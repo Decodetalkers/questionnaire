@@ -7,7 +7,7 @@
 </script>
 
 <header>
-  <input type="range" min="0" max={ALL_TASKS} class="slider" bind:value={PROGRESS.done} disabled />
+  <progress max={ALL_TASKS} value={PROGRESS.done}> </progress>
   <button onclick={resetTasksAndReload}> Reset </button>
 </header>
 
@@ -18,27 +18,27 @@
     justify-content: space-between;
     align-items: center;
     gap: 3px;
-    input {
+    progress {
       flex: 8;
+      appearance: none;
+      border: 0;
+      accent-color: skyblue;
     }
-    input[type='range']::range-progress {
-      background-color: red;
-      color: red;
-    }
-    input[type='range']::-moz-range-thumb {
-      visibility: hidden;
-    }
-    input[type='range']::-webkit-slider-thumb {
-      visibility: hidden;
-    }
-    input[type='range']::-moz-range-progress {
-      background-color: skyblue;
+
+    progress::-webkit-progress-bar {
+      background-color: white;
+      accent-color: skyblue;
       height: 100%;
     }
-    input[type='range']::-webkit-progress-value {
-      background-color: skyblue;
+    progress::-moz-progress-bar {
+      background: skyblue;
+      accent-color: skyblue;
       height: 100%;
     }
+    progress::-webkit-progress-value {
+      background: skyblue;
+    }
+
     button {
       padding: 0;
       display: flex;
