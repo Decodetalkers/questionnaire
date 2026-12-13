@@ -196,6 +196,12 @@
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+    a = document.createElement('a');
+    a.href = `data:text/plain;charset=utf-8,${JSON.stringify(FaireState)}`;
+    a.download = 'faire.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
   }
 
   function next() {
@@ -274,6 +280,7 @@
     <p>
       感情が伝わるとき、他の感情が混ざっていないかどうかを注意してほしい。もし他の感情感情が混ざっているように感じるなら、評価を下げてください
     </p>
+		<p> PS: 本ページはデータをキャッシュしているので、中途までやってページを閉じても構わない。ゆっくりやってください</p>
     <div class="part">
       <h2>Origin Sample</h2>
       <audio controls bind:this={SourceDataBase.neutral.player}>
