@@ -154,11 +154,7 @@ export type Result = {
 };
 
 export function finish_one(emotion: Emotion, index: number) {
-  const source_index = TaskList[emotion].indexOf(index);
-  if (source_index == -1) {
-    return;
-  }
-  TaskList[emotion].splice(source_index, 1);
+  TaskList[emotion].splice(index, 1);
 }
 
 export const ORIGIN_SAMPLE: string = 'origin_sample.wav';
@@ -215,8 +211,6 @@ export function random_result(): Result | undefined {
       continue;
     }
     const index = getRandomInt(TaskList[emotion].length);
-    if (TaskList[emotion].indexOf(index) != -1) {
-      return { a_model, b_model, index, emotion };
-    }
+    return { a_model, b_model, index, emotion };
   }
 }
