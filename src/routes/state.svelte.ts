@@ -215,8 +215,6 @@ export function random_result(): Result | undefined {
       continue;
     }
     const index = getRandomInt(TaskList[emotion].length);
-    if (TaskList[emotion].indexOf(index) != -1) {
-      return { a_model, b_model, index, emotion };
-    }
+    return { a_model, b_model, index: TaskList[emotion][index], emotion };
   }
 }
