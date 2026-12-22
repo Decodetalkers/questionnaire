@@ -269,30 +269,30 @@
 <section>
   {#if result}
     <h1>
-      Sound of {result.emotion}
+      {result.emotion} の音声
     </h1>
     <h1>
-      {Documents[result.index]}
+      発話内容: {Documents[result.index]}
     </h1>
     <p>
-      本実験は感情の段階感の良さを測る。まずは本来のNeutralの音声を提供し、聞いてもらう。そしてAとBの中にNeutral、{result.emotion}、段階感が一番伝わるものを選択する。そして話者性が維持できているかどうか、内容が維持できているかどうか、を1から５までの点数で評価する。
+      本実験は感情の段階的な操作能力を測ることを目的とする。まずは本来のサンプルの音声聞いてもらう。そしてAとBの中から条件に合う選択肢を選ぶ。そして話者性が維持できているかどうか、内容が維持できているかどうか、を1から５までの点数で評価する。どっちが良いかわからない場合は「わからない」を選択してください。
     </p>
     <p>
-      感情が伝わるとき、他の感情が混ざっていないかどうかを注意してほしい。もし他の感情感情が混ざっているように感じるなら、評価を下げてください
+      感情が伝わるとき、他の感情が混ざっていないかどうかを注意してほしい。もし他の感情感情が混ざっているように感じるなら、評価を下げてください。この意見は類似度の評価とは関係ない。
     </p>
     <p>
       PS:
       本ページはデータをキャッシュしているので、中途までやってページを閉じても構わない。ゆっくりやってください
     </p>
     <div class="part">
-      <h2>Origin Sample</h2>
+      <h2>本来のサンプル</h2>
       <audio controls bind:this={SourceDataBase.neutral.player}>
         <source src={SourceDataBase.neutral.src} type="audio/wav" />
       </audio>
     </div>
     <div class="compare">
       <div class="part">
-        <h2>Sample A</h2>
+        <h2>サンプル A</h2>
         {#each weights as weight (weight)}
           <div class="weight">
             <h3>Weight {weight}</h3>
@@ -303,7 +303,7 @@
         {/each}
       </div>
       <div class="part">
-        <h2>Sample B</h2>
+        <h2>サンプル B</h2>
         {#each weights as weight (weight)}
           <div class="weight">
             <h3>Weight {weight}</h3>
