@@ -9,7 +9,7 @@
     finish_one,
     HubertState,
     NoHubertState,
-    FaireState,
+    FairState,
     updateTasks,
     initTasks,
     type Weight
@@ -197,8 +197,8 @@
     a.click();
     document.body.removeChild(a);
     a = document.createElement('a');
-    a.href = `data:text/plain;charset=utf-8,${JSON.stringify(FaireState)}`;
-    a.download = 'faire.json';
+    a.href = `data:text/plain;charset=utf-8,${JSON.stringify(FairState)}`;
+    a.download = 'fair.json';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -225,14 +225,14 @@
     } else if (selected.base == 'model_2d') {
       HubertState.vote += 1;
     } else {
-      FaireState.vote += 1;
+      FairState.vote += 1;
     }
     if (selected.neutral == 'model_1d') {
       NoHubertState.neutral_vote += 1;
     } else if (selected.base == 'model_2d') {
       HubertState.neutral_vote += 1;
     } else {
-      FaireState.neutral_vote += 1;
+      FairState.neutral_vote += 1;
     }
     if (selected.target == 'model_1d') {
       NoHubertState.target_vote += 1;
@@ -241,8 +241,8 @@
       HubertState.target_vote += 1;
       HubertState[`${result!.emotion}_vote`] += 1;
     } else {
-      FaireState.target_vote += 1;
-      FaireState[`${result!.emotion}_vote`] += 1;
+      FairState.target_vote += 1;
+      FairState[`${result!.emotion}_vote`] += 1;
     }
     finish_one(result!.emotion, result!.index);
     score_b = 0;
@@ -280,7 +280,10 @@
     <p>
       感情が伝わるとき、他の感情が混ざっていないかどうかを注意してほしい。もし他の感情感情が混ざっているように感じるなら、評価を下げてください
     </p>
-		<p> PS: 本ページはデータをキャッシュしているので、中途までやってページを閉じても構わない。ゆっくりやってください</p>
+    <p>
+      PS:
+      本ページはデータをキャッシュしているので、中途までやってページを閉じても構わない。ゆっくりやってください
+    </p>
     <div class="part">
       <h2>Origin Sample</h2>
       <audio controls bind:this={SourceDataBase.neutral.player}>

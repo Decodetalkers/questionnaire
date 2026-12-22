@@ -33,7 +33,7 @@ export function updateTasks() {
   localStorage.setItem('q_tasklist', JSON.stringify(TaskList));
   localStorage.setItem('q_hubert_state', JSON.stringify(HubertState));
   localStorage.setItem('q_nohubert_state', JSON.stringify(NoHubertState));
-  localStorage.setItem('q_fair_state', JSON.stringify(FaireState));
+  localStorage.setItem('q_fair_state', JSON.stringify(FairState));
   PROGRESS.done = getDoneTasks();
 }
 
@@ -74,13 +74,13 @@ export function initTasks() {
   const faire_state = localStorage.getItem('q_fair_state');
   if (faire_state) {
     const state: FairVoteState = JSON.parse(faire_state);
-    FaireState.vote = state.vote;
-    FaireState.target_vote = state.target_vote;
-    FaireState.neutral_vote = state.neutral_vote;
-    FaireState.surprise_vote = state.surprise_vote;
-    FaireState.happy_vote = state.happy_vote;
-    FaireState.angry_vote = state.angry_vote;
-    FaireState.sad_vote = state.sad_vote;
+    FairState.vote = state.vote;
+    FairState.target_vote = state.target_vote;
+    FairState.neutral_vote = state.neutral_vote;
+    FairState.surprise_vote = state.surprise_vote;
+    FairState.happy_vote = state.happy_vote;
+    FairState.angry_vote = state.angry_vote;
+    FairState.sad_vote = state.sad_vote;
   }
   PROGRESS.done = getDoneTasks();
 }
@@ -96,7 +96,7 @@ export const HubertState: State = $state({
   score: []
 });
 
-export const FaireState: FairVoteState = $state({
+export const FairState: FairVoteState = $state({
   vote: 0,
   neutral_vote: 0,
   target_vote: 0,
