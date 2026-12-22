@@ -71,9 +71,9 @@ export function initTasks() {
     NoHubertState.sad_vote = state.sad_vote;
   }
 
-  const faire_state = localStorage.getItem('q_fair_state');
-  if (faire_state) {
-    const state: FairVoteState = JSON.parse(faire_state);
+  const fair_state = localStorage.getItem('q_fair_state');
+  if (fair_state) {
+    const state: FairVoteState = JSON.parse(fair_state);
     FairState.vote = state.vote;
     FairState.target_vote = state.target_vote;
     FairState.neutral_vote = state.neutral_vote;
