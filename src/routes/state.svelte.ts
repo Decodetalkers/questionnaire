@@ -83,6 +83,15 @@ function safe_parse<T>(key: string, obj: T) {
   }
 
   const unknown_cache = JSON.parse(ob_cache);
+  const check_key = (key: keyof T) => {
+    if (unknown_cache[key] == undefined) {
+      return false;
+    }
+    if (typeof unknown_cache[key] != typeof obj[key]) {
+      return false;
+    }
+  };
+
   const cache_key = (key: keyof T) => {
     if (unknown_cache[key] == undefined) {
       return;
@@ -92,6 +101,12 @@ function safe_parse<T>(key: string, obj: T) {
     }
     obj[key] = unknown_cache[key];
   };
+
+  for (const ky in obj) {
+    if (!check_key(ky)) {
+      return;
+    }
+  }
 
   for (const ky in obj) {
     cache_key(ky);
