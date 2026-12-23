@@ -79,7 +79,7 @@ export function updateTasks() {
 function safe_parse<T>(key: string, obj: T) {
   const ob_cache = localStorage.getItem(key);
   if (!ob_cache) {
-    return;
+    return false;
   }
 
   const unknown_cache = JSON.parse(ob_cache);
@@ -90,6 +90,7 @@ function safe_parse<T>(key: string, obj: T) {
     if (typeof unknown_cache[key] != typeof obj[key]) {
       return false;
     }
+    return true;
   };
 
   const cache_key = (key: keyof T) => {
@@ -104,13 +105,14 @@ function safe_parse<T>(key: string, obj: T) {
 
   for (const ky in obj) {
     if (!check_key(ky)) {
-      return;
+      return false;
     }
   }
 
   for (const ky in obj) {
     cache_key(ky);
   }
+  return true;
 }
 
 export function initTasks() {
