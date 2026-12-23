@@ -20,11 +20,13 @@
 <style>
   header {
     width: 100%;
+    height: 25px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 3px;
     progress {
+      height: 100%;
       flex: 8;
       appearance: none;
       border: 0;
@@ -46,6 +48,7 @@
     }
 
     button {
+      height: 100%;
       padding: 0;
       display: flex;
       background-color: skyblue;

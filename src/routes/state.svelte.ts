@@ -11,6 +11,7 @@ export type State = {
   happy_vote: number;
   angry_vote: number;
   sad_vote: number;
+  // similarity score
   score: number[];
 };
 
