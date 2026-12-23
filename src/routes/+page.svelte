@@ -97,7 +97,9 @@
   });
   let result: Result | undefined = $state(undefined);
   let score_a: number = $state(0);
+  let mos_score_a: number = $state(0);
   let score_b: number = $state(0);
+  let mos_score_b: number = $state(0);
   onMount(() => {
     result = random_result();
     initTasks();
@@ -207,16 +209,20 @@
       alert('You have to choose one that you think is best');
       return;
     }
-    if (score_a * score_b == 0) {
+    if (score_a * score_b * mos_score_a * mos_score_b == 0) {
       alert('You need to give a score which is not zero');
       return;
     }
     if (result!.a_model == 'model_1d') {
-      NoHubertState.score.push(score_a);
-      HubertState.score.push(score_b);
+      NoHubertState.similarity_score.push(score_a);
+      HubertState.similarity_score.push(score_b);
+      NoHubertState.mos_score.push(mos_score_a);
+      HubertState.mos_score.push(mos_score_b);
     } else {
-      NoHubertState.score.push(score_b);
-      HubertState.score.push(score_a);
+      NoHubertState.similarity_score.push(score_b);
+      HubertState.similarity_score.push(score_a);
+      NoHubertState.mos_score.push(mos_score_b);
+      HubertState.mos_score.push(mos_score_a);
     }
     if (selected.base == 'model_1d') {
       NoHubertState.vote += 1;
@@ -245,6 +251,8 @@
     finish_one(result!.emotion, result!.index);
     score_b = 0;
     score_a = 0;
+    mos_score_a = 0;
+    mos_score_b = 0;
     selected = {
       base: null,
       neutral: null,
@@ -277,12 +285,17 @@
       <p>
         まず、元となるサンプル音声をお聴きください。その後、AとBの2つの音声を聴き比べ、指定された条件に合うと思う方を選択してください。
       </p>
+
+      <p>どちらの音声が条件に合っているか判断できない場合は、「わからない」を選択してください。</p>
       <p>続いて、以下の2つの観点について、それぞれ1～5点で評価してください。</p>
       <ul>
         <li><strong>話者性の維持</strong>：元の音声と比べて、話者の声の特徴が維持されているか。</li>
-        <li><strong>発話内容の維持</strong>：の音声と比べて、発話内容が正しく維持されているか。</li>
+        <li>
+          <strong>
+            発話内容の明瞭度と維持
+          </strong>：合成音声中に雑音が入るかどうか、発話内容が正しく発話内容が正しく維持されているか
+        </li>
       </ul>
-      <p>どちらの音声が条件に合っているか判断できない場合は、「わからない」を選択してください。</p>
       <h2>感情の評価に関する注意事項</h2>
       <p>
         指定された感情が適切に伝わっているかだけでなく、<strong>
@@ -411,6 +424,14 @@
       <input type="range" min="0" max="5" class="slider" bind:value={score_a} />
       <p>Bと本来の音声の類似度 : {score_b}</p>
       <input type="range" min="0" max="5" class="slider" bind:value={score_b} />
+      <p>
+        自然度: 点数は(1, 2, 3, 4, 5)から任意１つの整数値で評価するように，1 が非常に悪い音声，5
+        を非常に良い音声として，【各自主観的評価】し，値を入力ください。
+      </p>
+      <p>Aの自然度 : {score_a}</p>
+      <input type="range" min="0" max="5" class="slider" bind:value={mos_score_a} />
+      <p>Bの自然度 : {score_b}</p>
+      <input type="range" min="0" max="5" class="slider" bind:value={mos_score_b} />
       <button class="next" onclick={next}> Next </button>
     </div>
   {:else}
