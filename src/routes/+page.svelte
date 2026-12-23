@@ -463,7 +463,7 @@
   }
   .next {
     margin-top: 50px;
-    width: 15em;
+    width: 60%;
     padding: 0;
     display: flex;
     background-color: skyblue;
@@ -473,8 +473,12 @@
     touch-action: manipulation;
     font-size: 2rem;
     cursor: pointer;
+    @media screen and (max-width: 400px) {
+      font-size: 1em;
+    }
   }
   .chooser {
+    width: 100%;
     display: flex;
     flex-direction: row;
     margin: 0 1rem;
@@ -482,7 +486,7 @@
   }
 
   .chooser button {
-    width: 10em;
+    width: 30%;
     padding: 0;
     display: flex;
     align-items: center;
@@ -491,6 +495,9 @@
     touch-action: manipulation;
     font-size: 2rem;
     cursor: pointer;
+    @media screen and (max-width: 600px) {
+      font-size: 1em;
+    }
   }
 
   section {
@@ -510,12 +517,23 @@
       flex: 8;
       min-width: 0;
     }
+    @media screen and (max-width: 600px) {
+      flex-direction: column;
+      audio {
+        width: 100%;
+        min-width: 0;
+      }
+    }
   }
   .compare {
     display: flex;
     flex-direction: row;
     align-items: center;
     margin: 10px;
+
+    @media screen and (max-width: 600px) {
+      margin: 2px;
+    }
   }
   .part {
     display: flex;
@@ -523,6 +541,9 @@
     align-items: center;
     margin: 20px;
     flex: 0.6;
+    @media screen and (max-width: 600px) {
+      margin: 2px;
+    }
   }
 
   h1 {
