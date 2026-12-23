@@ -28,6 +28,18 @@ export const AGREE = $state({
   agree: false
 });
 
+type SEX = "boy" | "girl" | "other" | "no_reply";
+
+type UserInformation = {
+  age: number | undefined,
+  sex: SEX | undefined
+}
+
+export const USER_INFORMATION: UserInformation = $state({
+  age: undefined,
+  sex: undefined
+})
+
 export function reject_on_license() {
   REJECT.reject = true;
   localStorage.setItem('q_reject', JSON.stringify(REJECT));

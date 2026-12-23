@@ -1,6 +1,9 @@
 <script lang="ts">
-  import { agree_on_license, reject_on_license } from './state.svelte';
+  import { agree_on_license, reject_on_license, USER_INFORMATION } from './state.svelte';
   let checked = $state(false);
+  function has_formed() {
+    return USER_INFORMATION.sex != undefined && USER_INFORMATION.age != undefined;
+  }
 </script>
 
 <div class="container">
@@ -200,29 +203,94 @@
         <div class="form_line">
           <p class="form_label">年齢</p>
           <p class="form_content">
-            満 <input type="text" />歳
+            満 <input type="number" bind:value={USER_INFORMATION.age} />歳
           </p>
         </div>
         <div class="form_line">
           <p class="form_label">性別</p>
           <div class="form_content sex_select">
             <div>
-              <input type="checkbox" id="boy" />
+              <input
+                type="checkbox"
+                id="boy"
+                value="boy"
+                onclick={(e) => {
+                  const checked_target = e.target;
+                  if (!checked_target) {
+                    return;
+                  }
+                  const checked_target_2 = checked_target as HTMLInputElement;
+                  if (checked_target_2.checked) {
+                    USER_INFORMATION.sex = 'boy';
+                  } else {
+                    USER_INFORMATION.sex = undefined;
+                  }
+                }}
+                checked={USER_INFORMATION.sex == 'boy'}
+              />
 
               <label for="boy"> 男性 </label>
             </div>
             <div>
-              <input type="checkbox" id="girl" />
+              <input
+                type="checkbox"
+                id="girl"
+                onclick={(e) => {
+                  const checked_target = e.target;
+                  if (!checked_target) {
+                    return;
+                  }
+                  const checked_target_2 = checked_target as HTMLInputElement;
+                  if (checked_target_2.checked) {
+                    USER_INFORMATION.sex = 'girl';
+                  } else {
+                    USER_INFORMATION.sex = undefined;
+                  }
+                }}
+                checked={USER_INFORMATION.sex == 'girl'}
+              />
 
               <label for="girl"> 女性 </label>
             </div>
             <div>
-              <input type="checkbox" id="others" />
+              <input
+                type="checkbox"
+                id="other"
+                onclick={(e) => {
+                  const checked_target = e.target;
+                  if (!checked_target) {
+                    return;
+                  }
+                  const checked_target_2 = checked_target as HTMLInputElement;
+                  if (checked_target_2.checked) {
+                    USER_INFORMATION.sex = 'other';
+                  } else {
+                    USER_INFORMATION.sex = undefined;
+                  }
+                }}
+                checked={USER_INFORMATION.sex == 'other'}
+              />
 
               <label for="others"> その他 </label>
             </div>
             <div>
-              <input type="checkbox" id="reject" />
+              <input
+                type="checkbox"
+                id="reject"
+                onclick={(e) => {
+                  const checked_target = e.target;
+                  if (!checked_target) {
+                    return;
+                  }
+                  const checked_target_2 = checked_target as HTMLInputElement;
+                  if (checked_target_2.checked) {
+                    USER_INFORMATION.sex = 'no_reply';
+                  } else {
+                    USER_INFORMATION.sex = undefined;
+                  }
+                }}
+                checked={USER_INFORMATION.sex == 'no_reply'}
+              />
 
               <label for="reject"> 回答しない </label>
             </div>
@@ -237,7 +305,7 @@
     </section>
   </div>
   <div>
-    <input type="checkbox" bind:checked id="checkbox" />
+    <input type="checkbox" bind:checked id="checkbox" disabled={!has_formed()} />
     <label for="checkbox"> 以上の内容を読みました </label>
   </div>
   <div class="button_group">
