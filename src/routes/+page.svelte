@@ -190,29 +190,16 @@
 
   function download() {
     let a = document.createElement('a');
-    a.href = `data:text/plain;charset=utf-8,${JSON.stringify(HubertState)}`;
-    a.download = 'hubert.json';
+    const data = {
+      user_info: USER_INFORMATION,
+      hubert_state: HubertState,
+      nohubert_state: NoHubertState,
+      fair_state: FairState
+    };
+    a.href = `data:text/plain;charset=utf-8,${JSON.stringify(data)}`;
+    a.download = 'result.json';
     document.body.appendChild(a);
     a.click();
-    document.body.removeChild(a);
-    a = document.createElement('a');
-    a.href = `data:text/plain;charset=utf-8,${JSON.stringify(NoHubertState)}`;
-    a.download = 'nohubert.json';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    a = document.createElement('a');
-    a.href = `data:text/plain;charset=utf-8,${JSON.stringify(FairState)}`;
-    a.download = 'fair.json';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    a = document.createElement('a');
-    a.href = `data:text/plain;charset=utf-8,${JSON.stringify(USER_INFORMATION)}`;
-    a.download = 'user_information.json';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
   }
 
   function next() {
