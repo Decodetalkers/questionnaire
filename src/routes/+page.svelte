@@ -12,9 +12,11 @@
     FairState,
     updateTasks,
     initTasks,
+    AGREE,
     type Weight
   } from './state.svelte';
   import { onMount } from 'svelte';
+  import Agree from './agree.svelte';
   type Source = {
     [weight in Weight]: {
       src: string | null;
@@ -267,7 +269,9 @@
 </svelte:head>
 
 <section>
-  {#if result}
+  {#if !AGREE.agree}
+    <Agree />
+  {:else if result}
     <h1>
       {result.emotion} の音声
     </h1>

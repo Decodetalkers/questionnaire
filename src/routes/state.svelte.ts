@@ -20,11 +20,21 @@ export const PROGRESS = $state({
   done: 0
 });
 
+export const AGREE = $state({
+  agree: false
+});
+
+export function agree_on_license() {
+  AGREE.agree = true;
+  localStorage.setItem("q_agreement", JSON.stringify(AGREE));
+}
+
 export function resetTasks() {
   localStorage.removeItem('q_tasklist');
   localStorage.removeItem('q_hubert_state');
   localStorage.removeItem('q_nohubert_state');
   localStorage.removeItem('q_fair_state');
+  localStorage.removeItem('q_agreement');
   PROGRESS.done = 0;
   initTasks();
 }
@@ -38,6 +48,12 @@ export function updateTasks() {
 }
 
 export function initTasks() {
+
+  const agreement = localStorage.getItem('q_agreement');
+  if (agreement) {
+    const agree: typeof AGREE = JSON.parse(agreement);
+    AGREE.agree = agree.agree;
+  }
   const tasklist = localStorage.getItem('q_tasklist');
   if (tasklist) {
     const list: typeof TaskList = JSON.parse(tasklist);
