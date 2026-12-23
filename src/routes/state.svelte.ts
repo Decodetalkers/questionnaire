@@ -74,61 +74,38 @@ export function updateTasks() {
   PROGRESS.done = getDoneTasks();
 }
 
-export function initTasks() {
-  const reject = localStorage.getItem('q_reject');
-  if (reject) {
-    const reject_cache: typeof REJECT = JSON.parse(reject);
-    REJECT.reject = reject_cache.reject;
-  }
-  const agreement = localStorage.getItem('q_agreement');
-  if (agreement) {
-    const agree: typeof AGREE = JSON.parse(agreement);
-    AGREE.agree = agree.agree;
-  }
-  const tasklist = localStorage.getItem('q_tasklist');
-  if (tasklist) {
-    const list: typeof TaskList = JSON.parse(tasklist);
-    TaskList.sad = list.sad;
-    TaskList.angry = list.angry;
-    TaskList.happy = list.happy;
-    TaskList.surprise = list.surprise;
-  }
-  const hubert_state = localStorage.getItem('q_hubert_state');
-  if (hubert_state) {
-    const state: State = JSON.parse(hubert_state);
-    HubertState.vote = state.vote;
-    HubertState.score = state.score;
-    HubertState.target_vote = state.target_vote;
-    HubertState.neutral_vote = state.neutral_vote;
-    HubertState.surprise_vote = state.surprise_vote;
-    HubertState.happy_vote = state.happy_vote;
-    HubertState.angry_vote = state.angry_vote;
-    HubertState.sad_vote = state.sad_vote;
-  }
-  const nohubert_state = localStorage.getItem('q_nohubert_state');
-  if (nohubert_state) {
-    const state: State = JSON.parse(nohubert_state);
-    NoHubertState.vote = state.vote;
-    NoHubertState.score = state.score;
-    NoHubertState.target_vote = state.target_vote;
-    NoHubertState.neutral_vote = state.neutral_vote;
-    NoHubertState.surprise_vote = state.surprise_vote;
-    NoHubertState.happy_vote = state.happy_vote;
-    NoHubertState.angry_vote = state.angry_vote;
-    NoHubertState.sad_vote = state.sad_vote;
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+function safe_parse<T>(key: string, obj: T) {
+  const ob_cache = localStorage.getItem(key);
+  if (!ob_cache) {
+    return;
   }
 
-  const fair_state = localStorage.getItem('q_fair_state');
-  if (fair_state) {
-    const state: FairVoteState = JSON.parse(fair_state);
-    FairState.vote = state.vote;
-    FairState.target_vote = state.target_vote;
-    FairState.neutral_vote = state.neutral_vote;
-    FairState.surprise_vote = state.surprise_vote;
-    FairState.happy_vote = state.happy_vote;
-    FairState.angry_vote = state.angry_vote;
-    FairState.sad_vote = state.sad_vote;
+  const unknown_cache = JSON.parse(ob_cache);
+  const cache_key = (key: keyof T) => {
+    if (unknown_cache[key] == undefined) {
+      return;
+    }
+    if (typeof unknown_cache[key] != typeof obj[key]) {
+      return;
+    }
+    obj[key] = unknown_cache[key];
+  };
+
+  for (const ky in obj) {
+    cache_key(ky);
   }
+}
+
+export function initTasks() {
+  safe_parse('q_reject', REJECT);
+  safe_parse('q_agreement', AGREE);
+  safe_parse('q_tasklist', TaskList);
+  safe_parse('q_hubert_state', HubertState);
+  safe_parse('q_nohubert_state', NoHubertState);
+  safe_parse('q_fair_state', FairState);
+
   PROGRESS.done = getDoneTasks();
 }
 
