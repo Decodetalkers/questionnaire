@@ -26,7 +26,7 @@ export const AGREE = $state({
 
 export function agree_on_license() {
   AGREE.agree = true;
-  localStorage.setItem("q_agreement", JSON.stringify(AGREE));
+  localStorage.setItem('q_agreement', JSON.stringify(AGREE));
 }
 
 export function resetTasks() {
@@ -48,7 +48,6 @@ export function updateTasks() {
 }
 
 export function initTasks() {
-
   const agreement = localStorage.getItem('q_agreement');
   if (agreement) {
     const agree: typeof AGREE = JSON.parse(agreement);
