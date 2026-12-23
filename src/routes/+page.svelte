@@ -16,7 +16,7 @@
     type Weight
   } from './state.svelte';
   import { onMount } from 'svelte';
-  import Agree from './agree.svelte';
+  import Agree from './Agree.svelte';
   type Source = {
     [weight in Weight]: {
       src: string | null;
