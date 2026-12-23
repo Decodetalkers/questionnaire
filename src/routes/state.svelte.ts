@@ -56,13 +56,17 @@ export function agree_on_license() {
   localStorage.setItem('q_agreement', JSON.stringify(AGREE));
 }
 
-export function resetTasks() {
+function removeAllCache() {
   localStorage.removeItem('q_tasklist');
   localStorage.removeItem('q_hubert_state');
   localStorage.removeItem('q_nohubert_state');
   localStorage.removeItem('q_fair_state');
   localStorage.removeItem('q_agreement');
   PROGRESS.done = 0;
+}
+
+export function resetTasks() {
+  removeAllCache();
   initTasks();
 }
 
@@ -79,10 +83,17 @@ export function updateTasks() {
 function safe_parse<T>(key: string, obj: T) {
   const ob_cache = localStorage.getItem(key);
   if (!ob_cache) {
-    return false;
+    // it means it does not cached, so it is fine
+    return true;
   }
 
-  const unknown_cache = JSON.parse(ob_cache);
+  let unknown_cache;
+  try {
+    unknown_cache = JSON.parse(ob_cache)
+  }
+  catch (_) {
+    return false;
+  };
   const check_key = (key: keyof T) => {
     if (unknown_cache[key] == undefined) {
       return false;
@@ -116,12 +127,30 @@ function safe_parse<T>(key: string, obj: T) {
 }
 
 export function initTasks() {
-  safe_parse('q_reject', REJECT);
-  safe_parse('q_agreement', AGREE);
-  safe_parse('q_tasklist', TaskList);
-  safe_parse('q_hubert_state', HubertState);
-  safe_parse('q_nohubert_state', NoHubertState);
-  safe_parse('q_fair_state', FairState);
+  if (!safe_parse('q_reject', REJECT)) {
+    removeAllCache();
+    return;
+  }
+  if (!safe_parse('q_agreement', AGREE)) {
+    removeAllCache();
+    return;
+  }
+  if (!safe_parse('q_tasklist', TaskList)) {
+    removeAllCache();
+    return;
+  }
+  if (!safe_parse('q_hubert_state', HubertState)) {
+    removeAllCache();
+    return;
+  }
+  if (!safe_parse('q_nohubert_state', NoHubertState)) {
+    removeAllCache();
+    return;
+  }
+  if (!safe_parse('q_fair_state', FairState)) {
+    removeAllCache();
+    return;
+  }
 
   PROGRESS.done = getDoneTasks();
 }
