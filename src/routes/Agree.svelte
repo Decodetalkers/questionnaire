@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { agree_on_license } from './state.svelte';
+  import { agree_on_license, reject_on_license } from './state.svelte';
   let checked = $state(false);
 </script>
 
@@ -240,10 +240,21 @@
     <input type="checkbox" bind:checked id="checkbox" />
     <label for="checkbox"> 以上の内容を読みました </label>
   </div>
-  <button onclick={agree_on_license} disabled={!checked}> 同意 </button>
+  <div class="button_group">
+    <button onclick={agree_on_license} disabled={!checked}> 同意 </button>
+    <button onclick={reject_on_license} disabled={!checked}> 同意しない </button>
+  </div>
 </div>
 
 <style>
+  .button_group {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    align-items: center;
+    justify-content: center;
+  }
   .form {
     display: flex;
     flex-direction: column;

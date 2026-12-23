@@ -20,9 +20,23 @@ export const PROGRESS = $state({
   done: 0
 });
 
+export const REJECT = $state({
+  reject: false
+});
+
 export const AGREE = $state({
   agree: false
 });
+
+export function reject_on_license() {
+  REJECT.reject = true;
+  localStorage.setItem('q_reject', JSON.stringify(REJECT));
+}
+
+export function consider_again() {
+  REJECT.reject = false;
+  localStorage.setItem('q_reject', JSON.stringify(REJECT));
+}
 
 export function agree_on_license() {
   AGREE.agree = true;
@@ -48,6 +62,11 @@ export function updateTasks() {
 }
 
 export function initTasks() {
+  const reject = localStorage.getItem('q_reject');
+  if (reject) {
+    const reject_cache: typeof REJECT = JSON.parse(reject);
+    REJECT.reject = reject_cache.reject;
+  }
   const agreement = localStorage.getItem('q_agreement');
   if (agreement) {
     const agree: typeof AGREE = JSON.parse(agreement);

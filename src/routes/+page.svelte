@@ -13,6 +13,8 @@
     updateTasks,
     initTasks,
     AGREE,
+    REJECT,
+    consider_again,
     type Weight
   } from './state.svelte';
   import { onMount } from 'svelte';
@@ -269,7 +271,10 @@
 </svelte:head>
 
 <section>
-  {#if !AGREE.agree}
+  {#if REJECT.reject}
+    <h1>まだ参加したいなら、以下のブータンを押してください。</h1>
+    <button class="next" onclick={consider_again}> まだ考え直します </button>
+  {:else if !AGREE.agree}
     <Agree />
   {:else if result}
     <h1>
