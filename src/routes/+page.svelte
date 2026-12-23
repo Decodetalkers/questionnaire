@@ -14,6 +14,7 @@
     initTasks,
     AGREE,
     REJECT,
+    USER_INFORMATION,
     consider_again,
     type Weight
   } from './state.svelte';
@@ -206,6 +207,12 @@
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+    a = document.createElement('a');
+    a.href = `data:text/plain;charset=utf-8,${JSON.stringify(USER_INFORMATION)}`;
+    a.download = 'user_information.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
   }
 
   function next() {
@@ -277,22 +284,43 @@
   {:else if !AGREE.agree}
     <Agree />
   {:else if result}
+    <section class="explanation">
+      <h2>実験の進め方</h2>
+      <p>本実験は、感情を段階的に操作する能力を評価することを目的としています。</p>
+      <p>
+        まず、元となるサンプル音声をお聴きください。その後、AとBの2つの音声を聴き比べ、指定された条件に合うと思う方を選択してください。
+      </p>
+      <p>続いて、以下の2つの観点について、それぞれ1～5点で評価してください。</p>
+      <ul>
+        <li><strong>話者性の維持</strong>：元の音声と比べて、話者の声の特徴が維持されているか。</li>
+        <li><strong>発話内容の維持</strong>：の音声と比べて、発話内容が正しく維持されているか。</li>
+      </ul>
+      <p>どちらの音声が条件に合っているか判断できない場合は、「わからない」を選択してください。</p>
+      <h2>感情の評価に関する注意事項</h2>
+      <p>
+        指定された感情が適切に伝わっているかだけでなく、<strong>
+          意図していない別の感情が混ざっていないかという
+        </strong>点にも注意して評価してください。
+      </p>
+      <p>
+        もし、指定された感情以外の感情も混ざっているように感じた場合は、その程度に応じて評価を下げてください。
+      </p>
+      <p>
+        なお、この評価は音声間の類似度を評価するものではありません。指定された感情が適切に表現されているか、また、余計な感情が混在していないかという観点から判断してください。
+      </p>
+      <h2>実験の中断・再開について</h2>
+      <p>
+        <strong>
+          本ページでは回答データが自動的に保存（キャッシュ）されるため、途中で実験を中断してページを閉じても構いません。
+        </strong> 後から再開することもできますので、焦らず、ご自身のペースで取り組んでください。
+      </p>
+    </section>
     <h1>
       {result.emotion} の音声
     </h1>
     <h1>
       発話内容: {Documents[result.index]}
     </h1>
-    <p>
-      本実験は感情の段階的な操作能力を測ることを目的とする。まずは本来のサンプルの音声聞いてもらう。そしてAとBの中から条件に合う選択肢を選ぶ。そして話者性が維持できているかどうか、内容が維持できているかどうか、を1から５までの点数で評価する。どっちが良いかわからない場合は「わからない」を選択してください。
-    </p>
-    <p>
-      感情が伝わるとき、他の感情が混ざっていないかどうかを注意してほしい。もし他の感情感情が混ざっているように感じるなら、評価を下げてください。この意見は類似度の評価とは関係ない。
-    </p>
-    <p>
-      PS:
-      本ページはデータをキャッシュしているので、中途までやってページを閉じても構わない。ゆっくりやってください
-    </p>
     <div class="part">
       <h2>本来のサンプル</h2>
       <audio controls bind:this={SourceDataBase.neutral.player}>
@@ -399,13 +427,41 @@
       <button class="next" onclick={next}> Next </button>
     </div>
   {:else}
-    <h1>Congratulation! You have finished the test</h1>
-    <h1>Please download the data</h1>
+    <h1>実験終了</h1>
+    <p>長時間にわたるご回答、誠にお疲れ様でした。</p>
+    <p>
+      ご回答いただいた結果は、ファイルとして自動生成されます。生成されたファイルをダウンロードし、以下のMicrosoft
+      Formsよりご提出ください。
+    </p>
     <button class="next" onclick={download}> Download </button>
+    <p>
+      URI: <a
+        href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=ITZ7AXkYXkypqfgQAq4Y3U6Y1uQWBqdLoiM4kSAV3ZFUNUlFQlFLWVMxSE9LUFRWMFdOTUcyVjhSSC4u"
+      >
+        Microsoft Form
+      </a>
+    </p>
+    <p>このたびは、お忙しい中、本実験にご協力いただき、誠にありがとうございました。</p>
   {/if}
 </section>
 
 <style>
+  .explanation {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    width: 80%;
+  }
+  .explanation h2 {
+    font-weight: bold;
+  }
+  .explanation p {
+    margin: 3px;
+  }
+  .explanation ul {
+    width: 80%;
+  }
+
   .container {
     width: 100%;
     display: flex;

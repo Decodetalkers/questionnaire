@@ -28,17 +28,17 @@ export const AGREE = $state({
   agree: false
 });
 
-type SEX = "boy" | "girl" | "other" | "no_reply";
+type SEX = 'boy' | 'girl' | 'other' | 'no_reply';
 
 type UserInformation = {
-  age: number | undefined,
-  sex: SEX | undefined
-}
+  age: number | undefined;
+  sex: SEX | undefined;
+};
 
 export const USER_INFORMATION: UserInformation = $state({
   age: undefined,
   sex: undefined
-})
+});
 
 export function reject_on_license() {
   REJECT.reject = true;
@@ -163,14 +163,16 @@ export const NoHubertState: State = $state({
   score: []
 });
 
+const TASK_UNIT_NUMBER = 50;
+
 export const TaskList = $state({
-  surprise: [...Array(50).keys()],
-  happy: [...Array(50).keys()],
-  angry: [...Array(50).keys()],
-  sad: [...Array(50).keys()]
+  surprise: [...Array(TASK_UNIT_NUMBER).keys()],
+  happy: [...Array(TASK_UNIT_NUMBER).keys()],
+  angry: [...Array(TASK_UNIT_NUMBER).keys()],
+  sad: [...Array(TASK_UNIT_NUMBER).keys()]
 });
 
-export const ALL_TASKS = 50 * 4;
+export const ALL_TASKS = TASK_UNIT_NUMBER * 4;
 
 export function getDoneTasks(): number {
   return ALL_TASKS - getResetTasks();
