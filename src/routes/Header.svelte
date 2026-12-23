@@ -1,12 +1,18 @@
 <script lang="ts">
-  import { PROGRESS, ALL_TASKS, resetTasks } from './state.svelte';
+  import { PROGRESS, ALL_TASKS, resetTasks, AGREE } from './state.svelte';
   async function resetTasksAndReload() {
     resetTasks();
     await navigation.reload().finished;
   }
+  function visibility() {
+    if (AGREE.agree) {
+      return 'visible';
+    }
+    return 'hidden';
+  }
 </script>
 
-<header>
+<header style="visibility: {visibility()};">
   <progress max={ALL_TASKS} value={PROGRESS.done}> </progress>
   <button onclick={resetTasksAndReload}> Reset {PROGRESS.done} / {ALL_TASKS}</button>
 </header>

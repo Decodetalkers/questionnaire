@@ -20,11 +20,47 @@ export const PROGRESS = $state({
   done: 0
 });
 
+export const REJECT = $state({
+  reject: false
+});
+
+export const AGREE = $state({
+  agree: false
+});
+
+type SEX = 'boy' | 'girl' | 'other' | 'no_reply';
+
+type UserInformation = {
+  age: number | undefined;
+  sex: SEX | undefined;
+};
+
+export const USER_INFORMATION: UserInformation = $state({
+  age: undefined,
+  sex: undefined
+});
+
+export function reject_on_license() {
+  REJECT.reject = true;
+  localStorage.setItem('q_reject', JSON.stringify(REJECT));
+}
+
+export function consider_again() {
+  REJECT.reject = false;
+  localStorage.setItem('q_reject', JSON.stringify(REJECT));
+}
+
+export function agree_on_license() {
+  AGREE.agree = true;
+  localStorage.setItem('q_agreement', JSON.stringify(AGREE));
+}
+
 export function resetTasks() {
   localStorage.removeItem('q_tasklist');
   localStorage.removeItem('q_hubert_state');
   localStorage.removeItem('q_nohubert_state');
   localStorage.removeItem('q_fair_state');
+  localStorage.removeItem('q_agreement');
   PROGRESS.done = 0;
   initTasks();
 }
@@ -38,6 +74,16 @@ export function updateTasks() {
 }
 
 export function initTasks() {
+  const reject = localStorage.getItem('q_reject');
+  if (reject) {
+    const reject_cache: typeof REJECT = JSON.parse(reject);
+    REJECT.reject = reject_cache.reject;
+  }
+  const agreement = localStorage.getItem('q_agreement');
+  if (agreement) {
+    const agree: typeof AGREE = JSON.parse(agreement);
+    AGREE.agree = agree.agree;
+  }
   const tasklist = localStorage.getItem('q_tasklist');
   if (tasklist) {
     const list: typeof TaskList = JSON.parse(tasklist);
@@ -117,14 +163,16 @@ export const NoHubertState: State = $state({
   score: []
 });
 
+const TASK_UNIT_NUMBER = 50;
+
 export const TaskList = $state({
-  surprise: [...Array(50).keys()],
-  happy: [...Array(50).keys()],
-  angry: [...Array(50).keys()],
-  sad: [...Array(50).keys()]
+  surprise: [...Array(TASK_UNIT_NUMBER).keys()],
+  happy: [...Array(TASK_UNIT_NUMBER).keys()],
+  angry: [...Array(TASK_UNIT_NUMBER).keys()],
+  sad: [...Array(TASK_UNIT_NUMBER).keys()]
 });
 
-export const ALL_TASKS = 50 * 4;
+export const ALL_TASKS = TASK_UNIT_NUMBER * 4;
 
 export function getDoneTasks(): number {
   return ALL_TASKS - getResetTasks();
