@@ -439,8 +439,9 @@
 
       <section class="selection_session" id="natural">
         <p>
-          <strong>自然度(Narutralness)</strong>: 点数は(1, 2, 3, 4, 5)から任意１つの整数値で評価するように，1
-          が非常に悪い音声，5 を非常に良い音声として，【各自主観的評価】し，値を入力ください。
+          <strong>自然度(Narutralness)</strong>: 点数は(1, 2, 3, 4,
+          5)から任意１つの整数値で評価するように，1 が非常に悪い音声，5
+          を非常に良い音声として，【各自主観的評価】し，値を入力ください。
         </p>
         <p>Aの自然度 : {narutral_score_a}</p>
         <input type="range" min="0" max="5" class="slider" bind:value={narutral_score_a} />

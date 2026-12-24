@@ -4,6 +4,9 @@
   function has_formed() {
     return USER_INFORMATION.sex != undefined && USER_INFORMATION.age != undefined;
   }
+  function can_go_next() {
+    return has_formed() && checked;
+  }
 </script>
 
 <div class="container">
@@ -309,8 +312,8 @@
     <label for="checkbox"> 上記の内容を確認しました </label>
   </div>
   <div class="button_group">
-    <button onclick={agree_on_license} disabled={!checked}> 同意 </button>
-    <button onclick={reject_on_license} disabled={!checked}> 同意しない </button>
+    <button onclick={agree_on_license} disabled={!can_go_next()}> 同意 </button>
+    <button onclick={reject_on_license} disabled={!can_go_next()}> 同意しない </button>
   </div>
 </div>
 
