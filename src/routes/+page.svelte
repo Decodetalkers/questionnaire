@@ -289,10 +289,14 @@
       <p>どちらの音声が条件に合っているか判断できない場合は、「わからない」を選択してください。</p>
       <p>続いて、以下の2つの観点について、それぞれ1～5点で評価してください。</p>
       <ul>
-        <li><strong>話者性の維持</strong>：元の音声と比べて、話者の声の特徴が維持されているか。</li>
         <li>
           <strong>
-            発話内容の明瞭度と維持
+            話者性の維持 (類似度 Similarity)
+          </strong>：元の音声と比べて、話者の声の特徴が維持されているか。
+        </li>
+        <li>
+          <strong>
+            発話内容の明瞭度と維持 (自然度 MOS)
           </strong>：合成音声中に雑音が入るかどうか、発話内容が正しく発話内容が正しく維持されているか
         </li>
       </ul>
@@ -416,22 +420,27 @@
           わからない
         </button>
       </div>
-      <p>
-        類似度: 点数は(1, 2, 3, 4, 5)から任意１つの整数値で評価するように，1 が非常に悪い音声，5
-        を非常に良い音声として，【各自主観的評価】し，値を入力ください。
-      </p>
-      <p>Aと本来の音声の類似度 : {score_a}</p>
-      <input type="range" min="0" max="5" class="slider" bind:value={score_a} />
-      <p>Bと本来の音声の類似度 : {score_b}</p>
-      <input type="range" min="0" max="5" class="slider" bind:value={score_b} />
-      <p>
-        自然度: 点数は(1, 2, 3, 4, 5)から任意１つの整数値で評価するように，1 が非常に悪い音声，5
-        を非常に良い音声として，【各自主観的評価】し，値を入力ください。
-      </p>
-      <p>Aの自然度 : {score_a}</p>
-      <input type="range" min="0" max="5" class="slider" bind:value={mos_score_a} />
-      <p>Bの自然度 : {score_b}</p>
-      <input type="range" min="0" max="5" class="slider" bind:value={mos_score_b} />
+      <section class="selection_session" id="similarity">
+        <p>
+          <strong>類似度(Similarity)</strong>: 点数は(1, 2, 3, 4, 5)から任意１つの整数値で評価するように，1
+          が非常に悪い音声，5 を非常に良い音声として，【各自主観的評価】し，値を入力ください。
+        </p>
+        <p>Aと本来の音声の類似度 : {score_a}</p>
+        <input type="range" min="0" max="5" class="slider" bind:value={score_a} />
+        <p>Bと本来の音声の類似度 : {score_b}</p>
+        <input type="range" min="0" max="5" class="slider" bind:value={score_b} />
+      </section>
+
+      <section class="selection_session" id="natural">
+        <p>
+          <strong>自然度(MOS)</strong>: 点数は(1, 2, 3, 4, 5)から任意１つの整数値で評価するように，1
+          が非常に悪い音声，5 を非常に良い音声として，【各自主観的評価】し，値を入力ください。
+        </p>
+        <p>Aの自然度 : {score_a}</p>
+        <input type="range" min="0" max="5" class="slider" bind:value={mos_score_a} />
+        <p>Bの自然度 : {score_b}</p>
+        <input type="range" min="0" max="5" class="slider" bind:value={mos_score_b} />
+      </section>
       <button class="next" onclick={next}> Next </button>
     </div>
   {:else}
@@ -454,6 +463,12 @@
 </section>
 
 <style>
+  .selection_session {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 30px;
+  }
   .explanation {
     display: flex;
     flex-direction: column;
