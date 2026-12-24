@@ -97,9 +97,9 @@
   });
   let result: Result | undefined = $state(undefined);
   let score_a: number = $state(0);
-  let mos_score_a: number = $state(0);
+  let narutral_score_a: number = $state(0);
   let score_b: number = $state(0);
-  let mos_score_b: number = $state(0);
+  let narutral_score_b: number = $state(0);
   let loaded = $state(false);
   onMount(() => {
     result = random_result();
@@ -212,20 +212,20 @@
       alert('You have to choose one that you think is best');
       return;
     }
-    if (score_a * score_b * mos_score_a * mos_score_b == 0) {
+    if (score_a * score_b * narutral_score_a * narutral_score_b == 0) {
       alert('You need to give a score which is not zero');
       return;
     }
     if (result!.a_model == 'model_1d') {
       NoHubertState.similarity_score.push(score_a);
       HubertState.similarity_score.push(score_b);
-      NoHubertState.mos_score.push(mos_score_a);
-      HubertState.mos_score.push(mos_score_b);
+      NoHubertState.narutral_score.push(narutral_score_a);
+      HubertState.narutral_score.push(narutral_score_b);
     } else {
       NoHubertState.similarity_score.push(score_b);
       HubertState.similarity_score.push(score_a);
-      NoHubertState.mos_score.push(mos_score_b);
-      HubertState.mos_score.push(mos_score_a);
+      NoHubertState.narutral_score.push(narutral_score_b);
+      HubertState.narutral_score.push(narutral_score_a);
     }
     if (selected.base == 'model_1d') {
       NoHubertState.vote += 1;
@@ -254,8 +254,8 @@
     finish_one(result!.emotion, result!.index);
     score_b = 0;
     score_a = 0;
-    mos_score_a = 0;
-    mos_score_b = 0;
+    narutral_score_a = 0;
+    narutral_score_b = 0;
     selected = {
       base: null,
       neutral: null,
@@ -301,7 +301,7 @@
         </li>
         <li>
           <strong>
-            発話内容の明瞭度と維持 (自然度 MOS)
+            発話内容の明瞭度と維持 (自然度 Narutralness)
           </strong>：合成音声中に雑音が入るかどうか、発話内容が正しく発話内容が正しく維持されているか
         </li>
       </ul>
@@ -439,13 +439,13 @@
 
       <section class="selection_session" id="natural">
         <p>
-          <strong>自然度(MOS)</strong>: 点数は(1, 2, 3, 4, 5)から任意１つの整数値で評価するように，1
+          <strong>自然度(Narutralness)</strong>: 点数は(1, 2, 3, 4, 5)から任意１つの整数値で評価するように，1
           が非常に悪い音声，5 を非常に良い音声として，【各自主観的評価】し，値を入力ください。
         </p>
-        <p>Aの自然度 : {mos_score_a}</p>
-        <input type="range" min="0" max="5" class="slider" bind:value={mos_score_a} />
-        <p>Bの自然度 : {mos_score_b}</p>
-        <input type="range" min="0" max="5" class="slider" bind:value={mos_score_b} />
+        <p>Aの自然度 : {narutral_score_a}</p>
+        <input type="range" min="0" max="5" class="slider" bind:value={narutral_score_a} />
+        <p>Bの自然度 : {narutral_score_b}</p>
+        <input type="range" min="0" max="5" class="slider" bind:value={narutral_score_b} />
       </section>
       <button class="next" onclick={next}> Next </button>
     </div>

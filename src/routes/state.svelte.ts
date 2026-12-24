@@ -13,10 +13,10 @@ export type State = {
   sad_vote: number;
   // similarity score
   similarity_score: number[];
-  mos_score: number[];
+  narutral_score: number[];
 };
 
-export type FairVoteState = Omit<State, 'similarity_score' | 'mos_score'>;
+export type FairVoteState = Omit<State, 'similarity_score' | 'narutral_score'>;
 
 export const PROGRESS = $state({
   done: 0
@@ -164,7 +164,7 @@ export const HubertState: State = $state({
   angry_vote: 0,
   sad_vote: 0,
   similarity_score: [],
-  mos_score: []
+  narutral_score: []
 });
 
 export const FairState: FairVoteState = $state({
@@ -186,7 +186,7 @@ export const NoHubertState: State = $state({
   angry_vote: 0,
   sad_vote: 0,
   similarity_score: [],
-  mos_score: []
+  narutral_score: []
 });
 
 const TASK_UNIT_NUMBER = 50;
