@@ -306,7 +306,7 @@
   </div>
   <div>
     <input type="checkbox" bind:checked id="checkbox" disabled={!has_formed()} />
-    <label for="checkbox"> 以上の内容を読みました </label>
+    <label for="checkbox"> 上記の内容を確認しました </label>
   </div>
   <div class="button_group">
     <button onclick={agree_on_license} disabled={!checked}> 同意 </button>
