@@ -100,14 +100,17 @@
   let mos_score_a: number = $state(0);
   let score_b: number = $state(0);
   let mos_score_b: number = $state(0);
+  let loaded = $state(false);
   onMount(() => {
     result = random_result();
     initTasks();
 
     if (!result) {
+      loaded = true;
       return;
     }
     load_database(result);
+    loaded = true;
   });
 
   function load_database(result: Result) {
@@ -273,7 +276,9 @@
 </svelte:head>
 
 <section>
-  {#if REJECT.reject}
+  {#if !loaded}
+    <div>Loading .......</div>
+  {:else if REJECT.reject}
     <h1>まだ参加したいなら、以下のブータンを押してください。</h1>
     <button class="next" onclick={consider_again}> まだ考え直します </button>
   {:else if !AGREE.agree}
@@ -437,9 +442,9 @@
           <strong>自然度(MOS)</strong>: 点数は(1, 2, 3, 4, 5)から任意１つの整数値で評価するように，1
           が非常に悪い音声，5 を非常に良い音声として，【各自主観的評価】し，値を入力ください。
         </p>
-        <p>Aの自然度 : {score_a}</p>
+        <p>Aの自然度 : {mos_score_a}</p>
         <input type="range" min="0" max="5" class="slider" bind:value={mos_score_a} />
-        <p>Bの自然度 : {score_b}</p>
+        <p>Bの自然度 : {mos_score_b}</p>
         <input type="range" min="0" max="5" class="slider" bind:value={mos_score_b} />
       </section>
       <button class="next" onclick={next}> Next </button>
