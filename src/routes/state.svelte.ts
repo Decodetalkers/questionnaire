@@ -90,11 +90,10 @@ function safe_parse<T>(key: string, obj: T) {
 
   let unknown_cache;
   try {
-    unknown_cache = JSON.parse(ob_cache)
-  }
-  catch (_) {
+    unknown_cache = JSON.parse(ob_cache);
+  } catch (_) {
     return false;
-  };
+  }
   const check_key = (key: keyof T) => {
     if (unknown_cache[key] == undefined) {
       return false;
